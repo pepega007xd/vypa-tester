@@ -15,7 +15,8 @@ Also, note that this tester was completely ✨vibecoded✨.
 
 ```
 python3 tester.py [--compiler PATH] [--extensions EXT1,EXT2,...] [--timeout SECONDS]
-                  [--filter PATH[,PATH...]] [--show-all] [--interpreter JAR] [--no-color]
+                  [--include PATH[,PATH...]] [--exclude PATH[,PATH...]]
+                  [--show-all] [--interpreter JAR] [--no-color]
 ```
 
 | Option | Meaning | Default |
@@ -23,7 +24,8 @@ python3 tester.py [--compiler PATH] [--extensions EXT1,EXT2,...] [--timeout SECO
 | `--compiler PATH` | Compiler executable, invoked as `COMPILER input.vyp output.vc` | `./vypcomp` |
 | `--extensions A,B` | Extensions implemented by the compiler (case-insensitive), used for skipping tests | *(empty)* |
 | `--timeout SECONDS` | Timeout for the compiler, the interpreter and the startup check | `10` |
-| `--filter A,B` | Run only tests matching the given path(s); see *Filtering* below | *(empty)* |
+| `--include A,B` | Run only tests matching the given pattern(s); see *Test selection* below | *(empty)* |
+| `--exclude A,B` | Do not run tests matching the given pattern(s); see *Test selection* below | *(empty)* |
 | `--show-all` | Also print passed and skipped tests (default: only failed tests are printed) | off |
 | `--interpreter JAR` | Interpreter jar, run as `java -jar JAR program.vc` | `vypint-1.0.jar` next to `tester.py` |
 | `--no-color` | Disable colored output (colors are also off without a terminal or when `NO_COLOR` is set) | off |
@@ -37,8 +39,8 @@ stored in `build/` (never inside `tests/`); `build/` is wiped at the start of
 every run and kept afterwards for debugging.
 
 Exit status: `0` — all tests passed · `1` — at least one test failed ·
-`2` — setup error (compiler/jar/`java` not found, interpreter check failed, or
-no tests found).
+`2` — setup error (compiler/jar/`java` not found, interpreter check failed, no
+tests found, or no tests match the include/exclude patterns).
 
 ## Output
 
@@ -50,27 +52,31 @@ always printed with the reason (e.g. `expected compiler return code 13
 (semantic error (type incompatibility)), got 0 (success)`, or `stdout differs`
 followed by a unified diff).
 
-## Filtering
+## Test selection
 
-`--filter` accepts a comma-separated list of patterns; a test runs when it
-matches **any** of them. Each pattern gets an implicit trailing `*` (glob
-style, `*` also crosses `/`):
+`--include` and `--exclude` both accept a comma-separated list of patterns with
+the same matching rules; a test is run when it matches **any** `--include`
+pattern (or none are given) and **none** of the `--exclude` patterns —
+`--exclude` wins over `--include`.
 
-- `--filter tests/semantic/function` runs everything under
+Each pattern gets an implicit trailing `*` (glob style, `*` also crosses `/`):
+
+- `--include tests/semantic/function` runs everything under
   `tests/semantic/function*` — the whole `tests/semantic/function/` directory
   *and* tests like `tests/semantic/function_args.vyp`.
-- A single test can be selected exactly: `--filter tests/ok.vyp`.
+- A single test can be selected exactly: `--include tests/ok.vyp`.
 - Patterns may also be given relative to `tests/`, e.g.
-  `--filter semantic/function`.
+  `--include semantic/function`.
 
 A slash-less pattern that does not refer to an existing directory or test file
 (neither in the working directory nor under `tests/`) is instead treated as a
-name search: `--filter function_return` runs every suite and every test whose
+name search: `--include function_return` runs every suite and every test whose
 name contains `function_return`.
 
 A pattern that matches no test produces a warning; if no pattern matches
-anything, the tester exits with status 2. When a filter excludes tests, the
-summary is followed by a `filtered out: N test(s)` line.
+anything (or `--exclude` removes everything), the tester exits with status 2.
+When selection excludes tests, the summary is followed by a
+`filtered out: N test(s)` line naming the option(s) responsible.
 
 ## Writing tests
 

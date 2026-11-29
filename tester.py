@@ -299,7 +299,7 @@ def filter_mode(pattern):
 
 
 def pattern_matches(pattern, mode, test):
-    """Every path pattern gets an implicit trailing '*', so '--filter
+    """Every path pattern gets an implicit trailing '*', so '--include
     tests/semantic/function' also matches 'tests/semantic/function_args.vyp'."""
     if mode == "substring":
         return pattern in test.rel_path
@@ -308,30 +308,44 @@ def pattern_matches(pattern, mode, test):
             fnmatch.fnmatchcase(test.full_rel_path, starred))
 
 
-def apply_filter(groups, patterns):
-    """Keep only tests matching any of the filter patterns.
+def select_tests(groups, includes, excludes):
+    """Select the tests to run.
 
-    Returns (filtered groups, number of excluded tests, patterns that matched
-    no test at all).
+    A test is kept when it matches any --include pattern (or no --include
+    patterns are given) and matches none of the --exclude patterns.
+
+    Returns (kept groups, number of excluded tests, --include patterns that
+    matched no test at all, --exclude patterns that matched no test at all).
     """
-    modes = [(pattern, filter_mode(pattern)) for pattern in patterns]
-    matched = {pattern: False for pattern, _ in modes}
+    include_modes = [(pattern, filter_mode(pattern)) for pattern in includes]
+    exclude_modes = [(pattern, filter_mode(pattern)) for pattern in excludes]
+    matched_includes = {pattern: False for pattern in includes}
+    matched_excludes = {pattern: False for pattern in excludes}
+
+    def first_match(modes, test, matched):
+        for pattern, mode in modes:
+            if pattern_matches(pattern, mode, test):
+                matched[pattern] = True
+                return True
+        return False
+
+    total = sum(len(tests) for _, tests in groups)
     kept_groups = []
     kept_count = 0
     for suite, tests in groups:
         kept_tests = []
         for test in tests:
-            for pattern, mode in modes:
-                if pattern_matches(pattern, mode, test):
-                    matched[pattern] = True
-                    kept_tests.append(test)
-                    break
+            if includes and not first_match(include_modes, test, matched_includes):
+                continue  # not selected by --include
+            if excludes and first_match(exclude_modes, test, matched_excludes):
+                continue  # excluded by --exclude
+            kept_tests.append(test)
         if kept_tests:
             kept_groups.append((suite, kept_tests))
             kept_count += len(kept_tests)
-    total = sum(len(tests) for _, tests in groups)
-    unmatched = [pattern for pattern, hit in matched.items() if not hit]
-    return kept_groups, total - kept_count, unmatched
+    unmatched_includes = [p for p in includes if not matched_includes[p]]
+    unmatched_excludes = [p for p in excludes if not matched_excludes[p]]
+    return kept_groups, total - kept_count, unmatched_includes, unmatched_excludes
 
 
 # -------------------------------------------------------------------- output
@@ -365,8 +379,10 @@ def print_config(ctx):
     print(P.bold("extensions:") + " " +
           (", ".join(sorted(ctx.extensions)) if ctx.extensions else "(none)"))
     print(P.bold("timeout:") + " " + fmt_seconds(ctx.timeout))
-    if ctx.filters:
-        print(P.bold("filter:") + " " + ", ".join(ctx.filters))
+    if ctx.includes:
+        print(P.bold("include:") + " " + ", ".join(ctx.includes))
+    if ctx.excludes:
+        print(P.bold("exclude:") + " " + ", ".join(ctx.excludes))
 
 
 def print_results(groups, results, show_all):
@@ -393,14 +409,15 @@ def print_results(groups, results, show_all):
         print()
 
 
-def print_summary(counts, total, filtered_out=0):
+def print_summary(counts, total, filtered_out=0, filter_options="--include"):
     print(P.bold("Summary: {}, {}, {} ({} total)".format(
         P.green("{} passed".format(counts[PASS])),
         P.yellow("{} skipped".format(counts[SKIP])),
         P.red("{} failed".format(counts[FAIL])),
         total)))
     if filtered_out:
-        print(P.dim("filtered out: {} test(s) by --filter".format(filtered_out)))
+        print(P.dim("filtered out: {} test(s) by {}".format(
+            filtered_out, filter_options)))
 
 
 # ------------------------------------------------------------------ testing
@@ -414,7 +431,8 @@ class Context:
                            for ext in args.extensions.split(",") if ext.strip()}
         self.timeout = args.timeout
         self.build_dir = BUILD_DIR
-        self.filters = split_filters(args.filter)
+        self.includes = split_filters(args.include)
+        self.excludes = split_filters(args.exclude)
 
 
 def work_path(test, ctx, suffix):
@@ -548,13 +566,20 @@ def parse_args(argv):
     parser.add_argument("--show-all", action="store_true",
                         help="also print passed and skipped tests (by default only failed "
                              "tests are printed)")
-    parser.add_argument("--filter", default="", metavar="PATH[,PATH...]",
-                        help="comma-separated list of filters; each may name a directory or a "
-                             "single test and gets an implicit trailing '*', so "
-                             "'--filter tests/semantic/function' also matches "
-                             "'tests/semantic/function_args.vyp'. A slash-less filter that refers "
-                             "to no existing directory/test matches every suite and test whose "
-                             "name contains it (default: run all tests)")
+    parser.add_argument("--include", default="", metavar="PATH[,PATH...]",
+                        help="comma-separated list of patterns selecting which tests to run; "
+                             "each may name a directory or a single test and gets an implicit "
+                             "trailing '*', so '--include tests/semantic/function' also matches "
+                             "'tests/semantic/function_args.vyp'. A slash-less pattern that "
+                             "refers to no existing directory/test matches every suite and test "
+                             "whose name contains it (default: run all tests)")
+    parser.add_argument("--exclude", default="", metavar="PATH[,PATH...]",
+                        help="comma-separated list of patterns; matching tests are excluded "
+                             "from the run, using the same matching rules as --include "
+                             "(default: exclude nothing)")
+    # undocumented backwards-compatible alias for --include
+    parser.add_argument("--filter", dest="include", default="",
+                        metavar="PATH[,PATH...]", help=argparse.SUPPRESS)
     parser.add_argument("--no-color", action="store_true",
                         help="disable colored output")
     args = parser.parse_args(argv)
@@ -582,12 +607,20 @@ def main(argv=None):
         die("no .vyp tests found in " + TESTS_DIR)
 
     filtered_out = 0
-    if ctx.filters:
-        groups, filtered_out, unmatched = apply_filter(groups, ctx.filters)
-        for pattern in unmatched:
-            warn("filter {!r} did not match any tests".format(pattern))
+    if ctx.includes or ctx.excludes:
+        groups, filtered_out, unmatched_in, unmatched_ex = select_tests(
+            groups, ctx.includes, ctx.excludes)
+        for pattern in unmatched_in:
+            warn("--include pattern {!r} did not match any tests".format(pattern))
+        for pattern in unmatched_ex:
+            warn("--exclude pattern {!r} did not match any tests".format(pattern))
         if not groups:
-            die("no tests match the filter(s): " + ", ".join(ctx.filters))
+            used = []
+            if ctx.includes:
+                used.append("--include " + ", ".join(ctx.includes))
+            if ctx.excludes:
+                used.append("--exclude " + ", ".join(ctx.excludes))
+            die("no tests match: " + " ".join(used))
     total = sum(len(tests) for _, tests in groups)
 
     for _, tests in groups:
@@ -610,8 +643,14 @@ def main(argv=None):
             results[test.full_name] = (status, reasons)
             counts[status] += 1
 
+    if ctx.includes and ctx.excludes:
+        filter_options = "--include/--exclude"
+    elif ctx.excludes:
+        filter_options = "--exclude"
+    else:
+        filter_options = "--include"
     print_results(groups, results, args.show_all)
-    print_summary(counts, total, filtered_out)
+    print_summary(counts, total, filtered_out, filter_options)
     return 1 if counts[FAIL] else 0
 
 

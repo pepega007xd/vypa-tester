@@ -1,0 +1,25 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// Identity comparison (== and !=) accepts statically related base and derived
+// object operand types; the result follows the run-time chunk identity only,
+// not the static types of the operands.
+class BA : Object {
+  int p;
+}
+class DE : BA {
+  int q;
+}
+void main(void) {
+  BA b; b = new BA;
+  DE d; d = new DE;
+  BA alias; alias = d;
+  print(b == d, "\n");
+  print(b != d, "\n");
+  print(alias == d, "\n");
+  print(alias != b, "\n");
+  DE twin; twin = d;
+  print(d == twin, "\n");
+  Object ob; ob = b;
+  print(ob == b, "\n");
+  print(ob == d, "\n");
+}

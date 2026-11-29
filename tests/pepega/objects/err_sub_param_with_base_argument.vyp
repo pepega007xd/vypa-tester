@@ -1,0 +1,14 @@
+// TEST-INFO compiler-return-code 13
+// A base class instance must not be passed where a subclass parameter is
+// expected; parameter subsumption goes from descendant to ancestor only.
+class BaseA : Object {
+  int p;
+}
+class DerivedB : BaseA {
+  int q;
+}
+void take(DerivedB d) { print(d.q, "\n"); }
+void main(void) {
+  BaseA b; b = new BaseA;
+  take(b);
+}

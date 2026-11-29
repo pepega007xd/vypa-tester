@@ -1,0 +1,10 @@
+// TEST-INFO compiler-return-code 14
+//
+// The left operand of an assignment has to be a variable; assigning to
+// the name of a function is an error.
+int f(void) {
+  return 1;
+}
+void main(void) {
+  f = 2;
+}

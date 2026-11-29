@@ -1,0 +1,20 @@
+// TEST-INFO compiler-return-code 0
+// maximal munch: identifiers that merely start like a keyword are single
+// identifier tokens, not a keyword followed by the remaining characters
+void main(void) {
+  int intx, iffy, newt, whiled, elsesy, returnx, this1, voided;
+  string classes, supermax, stringx;
+  intx = 1;
+  iffy = 2;
+  newt = 3;
+  whiled = 4;
+  elsesy = 5;
+  returnx = 6;
+  this1 = 7;
+  voided = 8;
+  classes = "a";
+  supermax = "b";
+  stringx = "c";
+  print(intx + iffy + newt + whiled + elsesy + returnx + this1 + voided, "\n");
+  print(classes + supermax + stringx, "\n");
+}

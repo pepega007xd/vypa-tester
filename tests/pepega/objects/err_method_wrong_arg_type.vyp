@@ -1,0 +1,13 @@
+// TEST-INFO compiler-return-code 13
+// A resolved method called with an argument of incompatible type (an object
+// where an int parameter is expected) is a type incompatibility; subsumption
+// never applies to primitive parameter types.
+class Thing : Object {
+  int v;
+  void set(int x) { this.v = x; }
+}
+void main(void) {
+  Thing t; t = new Thing;
+  Thing u; u = new Thing;
+  t.set(u);
+}

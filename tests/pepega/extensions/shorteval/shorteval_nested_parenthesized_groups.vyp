@@ -1,0 +1,18 @@
+// TEST-INFO required-extensions SHORTEVAL
+//
+// SHORTEVAL: parentheses group subexpressions and short evaluation applies
+// inside them and to the surrounding operators alike; a parenthesized
+// right operand of || is skipped entirely when the left operand is true.
+int f(int v) {
+  print("f(", v, ")\n");
+  return v;
+}
+void main(void) {
+  int r;
+  r = (f(0) || f(1)) && f(0);
+  print("r=", r, "\n");
+  r = f(1) || (f(0) && f(1));
+  print("r=", r, "\n");
+  r = (f(1) && f(0)) || f(1);
+  print("r=", r, "\n");
+}

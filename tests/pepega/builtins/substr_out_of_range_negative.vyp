@@ -1,0 +1,10 @@
+//
+// If i is not between 0 and length(s), or n is negative, subStr returns
+// the empty string instead of failing.
+void main(void) {
+  print("[", subStr("hello", 6, 1), "]\n");
+  print("[", subStr("hello", 0 - 1, 2), "]\n");
+  print("[", subStr("hello", 100, 0), "]\n");
+  print("[", subStr("hello", 1, 0 - 1), "]\n");
+  print("[", subStr("hello", 0, 0 - 5), "]\n");
+}

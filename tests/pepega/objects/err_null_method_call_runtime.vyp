@@ -1,0 +1,13 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 28
+// Invoking a method on the zero reference (a default-initialized object
+// variable) is an invalid memory access at run time.
+class Thing : Object {
+  void m(void) { print("never\n"); }
+}
+void main(void) {
+  Thing t;
+  print("before\n");
+  t.m();
+  print("after\n");
+}

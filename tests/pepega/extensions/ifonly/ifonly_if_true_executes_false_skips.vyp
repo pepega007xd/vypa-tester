@@ -1,0 +1,23 @@
+// TEST-INFO required-extensions IFONLY
+//
+// IFONLY: an else-less if with a braced block executes on true and is
+// skipped on false; the statement after the if stays outside the body and
+// always runs; a braced nested if-else pairs normally inside an else-less
+// if (combinations with ordinary blocks).
+void main(void) {
+  int a, b;
+  a = 1;
+  b = 1;
+  if (a > 0) {
+    if (b > 0) {
+      print("AB\n");
+    } else {
+      print("Anb\n");
+    }
+  }
+  a = 0;
+  if (a > 0) {
+    print("skipped\n");
+  }
+  print("done\n");
+}

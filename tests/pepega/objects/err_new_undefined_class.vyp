@@ -1,0 +1,6 @@
+// TEST-INFO compiler-return-code 14
+// The operand of new must be a defined class; an unknown identifier is a
+// missing-definition semantic error.
+void main(void) {
+  Object o; o = new nosuchclass;
+}

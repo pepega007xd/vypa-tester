@@ -1,0 +1,25 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// Every activation gets its own local variables with their default
+// values: repeated calls and recursive calls cannot observe leftovers
+// from previous or surrounding activations.
+int nextBadge(void) {
+  int counter;
+  counter = counter + 1;
+  return counter;
+}
+int sumDown(int n) {
+  int acc;
+  acc = n;
+  if (n > 1) {
+    acc = acc + sumDown(n - 1);
+  } else {
+  }
+  return acc;
+}
+void main(void) {
+  print(nextBadge(), nextBadge(), nextBadge(), "\n");
+  print(sumDown(4), "\n");
+  print(sumDown(2), "\n");
+}

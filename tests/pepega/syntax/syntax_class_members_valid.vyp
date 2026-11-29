@@ -1,0 +1,25 @@
+// TEST-INFO compiler-return-code 0
+// class with instance variables, constructor, methods; this access, member access, cast
+class Point : Object {
+  int x;
+  int y;
+  void Point(void) {
+    this.x = 1;
+    this.y = 2;
+    print("ctor\n");
+  }
+  int sum(void) {
+    return this.x + this.y;
+  }
+  string name(void) {
+    return (string)(this.sum());
+  }
+}
+void main(void) {
+  Point p;
+  p = new Point;
+  p.x = 10;
+  print(p.sum(), "\n");
+  print(p.name(), "\n");
+  print(p.getClass(), "\n");
+}

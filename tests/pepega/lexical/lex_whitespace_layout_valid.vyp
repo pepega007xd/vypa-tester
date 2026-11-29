@@ -1,0 +1,10 @@
+// TEST-INFO compiler-return-code 0
+// whitespace: tabs, blank lines, spaces; tokens need not be separated at all
+void	main(void)
+{
+	int	x;
+		
+x=1+2;
+	print(x);
+	print	("ok\n");
+}

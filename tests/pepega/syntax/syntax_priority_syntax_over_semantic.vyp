@@ -1,0 +1,8 @@
+// TEST-INFO compiler-return-code 12
+// syntax error (missing expression) occurs earlier in the token stream than a later type error; expect 12
+void main(void) {
+  int x;
+  x = ;
+  string s;
+  s = "a" + 1;
+}

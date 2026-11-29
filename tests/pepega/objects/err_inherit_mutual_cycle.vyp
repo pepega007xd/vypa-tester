@@ -1,0 +1,12 @@
+// TEST-INFO compiler-return-code 14
+// A cycle of superclass relations (CycleA extends CycleB and CycleB extends
+// CycleA) has no most origin ancestor for the constructor chain, so it is a
+// semantic definition error.
+class CycleA : CycleB {
+  int a;
+}
+class CycleB : CycleA {
+  int b;
+}
+void main(void) {
+}

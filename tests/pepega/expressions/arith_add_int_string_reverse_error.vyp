@@ -1,0 +1,8 @@
+// TEST-INFO compiler-return-code 13
+//
+// Operator + either adds two ints or concatenates two strings; an int on
+// the left with a string on the right is the same type incompatibility
+// as the reverse order tested by concat_string_int_error.
+void main(void) {
+  print(1 + "a");
+}

@@ -1,0 +1,17 @@
+// TEST-INFO required-extensions MINUS
+//
+// MINUS: repeated and mixed prefix unary operators nest (each prefix
+// operator takes the rest of the prefix chain as its operand): - -5 is 5,
+// - - -7 is -7, and + - + -8 is 8. Spaces keep consecutive +/- tokens
+// separate.
+void main(void) {
+  int a;
+  a = 4;
+  print(- -5, "\n");
+  print(- - -7, "\n");
+  print(+ +4, "\n");
+  print(+ -3, "\n");
+  print(- +5, "\n");
+  print(+ - + -8, "\n");
+  print(- -a, "\n");
+}

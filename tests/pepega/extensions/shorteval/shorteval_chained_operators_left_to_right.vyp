@@ -1,0 +1,17 @@
+// TEST-INFO required-extensions SHORTEVAL
+//
+// SHORTEVAL: && and || are left associative, so a chain evaluates strictly
+// left to right and short-circuits in the middle: in the first chain the
+// fourth call is never reached, in the second chain everything after the
+// first truthy operand is skipped.
+int f(int v) {
+  print("f(", v, ")\n");
+  return v;
+}
+void main(void) {
+  int r;
+  r = f(1) && f(1) && f(0) && f(1);
+  print("r=", r, "\n");
+  r = f(0) || f(0) || f(1) || f(0);
+  print("r=", r, "\n");
+}

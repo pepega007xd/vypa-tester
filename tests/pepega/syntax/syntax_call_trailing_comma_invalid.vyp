@@ -1,0 +1,8 @@
+// TEST-INFO compiler-return-code 12
+// argument lists cannot end with a comma
+int twice(int v) {
+  return v * 2;
+}
+void main(void) {
+  twice(1,);
+}

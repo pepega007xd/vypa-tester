@@ -1,0 +1,30 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// Dynamic dispatch at every level of a three class chain, including through a
+// base class variable, and inheritance of a method that is not overridden.
+class L0 : Object {
+  string who(void) { return "L0"; }
+}
+class L1 : L0 {
+  string who(void) { return "L1"; }
+}
+class L2 : L1 {
+  string who(void) { return "L2"; }
+}
+class MidInherit : L0 {
+  int pad;
+}
+void main(void) {
+  L0 v; v = new L2;
+  print(v.who(), "\n");
+  v = new L1;
+  print(v.who(), "\n");
+  v = new L0;
+  print(v.who(), "\n");
+  L2 direct; direct = new L2;
+  print(direct.who(), "\n");
+  MidInherit mi; mi = new MidInherit;
+  print(mi.who(), "\n");
+  L0 viaBase; viaBase = mi;
+  print(viaBase.who(), "\n");
+}

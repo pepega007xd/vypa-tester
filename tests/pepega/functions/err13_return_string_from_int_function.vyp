@@ -1,0 +1,10 @@
+// TEST-INFO compiler-return-code 13
+//
+// Type mismatch between the defined return type of the function and the
+// type of the returned value.
+int badReturn(void) {
+  return "not an int";
+}
+void main(void) {
+  print("unreachable\n");
+}

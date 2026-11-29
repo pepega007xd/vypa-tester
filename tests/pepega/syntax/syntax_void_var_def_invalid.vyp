@@ -1,0 +1,6 @@
+// TEST-INFO compiler-return-code 12
+// void is not a data_type and cannot type a variable definition
+void main(void) {
+  void v;
+  v = 0;
+}

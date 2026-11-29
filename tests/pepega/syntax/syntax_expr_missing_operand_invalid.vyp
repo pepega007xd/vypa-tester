@@ -1,0 +1,6 @@
+// TEST-INFO compiler-return-code 12
+// binary operator is missing its right operand
+void main(void) {
+  int x;
+  x = 1 + ;
+}

@@ -1,0 +1,10 @@
+// TEST-INFO compiler-return-code 14
+//
+// The scope of a local starts at its definition statement: using the
+// name earlier in the same block refers to nothing and is a
+// missing-definition error.
+void main(void) {
+  print(later, "\n");
+  int later;
+  later = 1;
+}

@@ -1,0 +1,31 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// Logical operators on objects: undefined objects are false, defined objects
+// are true, results are exactly 0 or 1. Both operand-TYPE orderings are
+// accepted for && and ||: object && int, int && object, object || int and
+// int || object (NC x NC). All operands are side-effect-free variables and
+// literals, so the test is SHORTEVAL-independent and asserts nothing about
+// evaluation order.
+void main(void) {
+  Object nn; Object z;
+  nn = new Object;
+  print(!nn, "\n");
+  print(!z, "\n");
+  print(nn && nn, "\n");
+  print(nn && z, "\n");
+  print(z && nn, "\n");
+  print(z && z, "\n");
+  print(nn || z, "\n");
+  print(z || nn, "\n");
+  print(z || z, "\n");
+  print(nn && 1, "\n");
+  print(z && 1, "\n");
+  print(nn || 0, "\n");
+  print(z || 0, "\n");
+  print((nn && z) || nn, "\n");
+  print(!(nn && z), "\n");
+  print(1 && nn, "\n");
+  print(0 && nn, "\n");
+  print(1 || z, "\n");
+  print(0 || z, "\n");
+}

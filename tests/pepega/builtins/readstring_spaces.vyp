@@ -1,0 +1,7 @@
+//
+// readString returns the line content verbatim: leading and trailing
+// spaces belong to the string, no whitespace trimming is specified.
+// stdin: "  lead and trail  " -> output "[  lead and trail  ]".
+void main(void) {
+  print("[", readString(), "]\n");
+}

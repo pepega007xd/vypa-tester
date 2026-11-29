@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 13
+//
+// The index parameter of subStr must be an int; a string argument is a
+// type incompatibility.
+void main(void) {
+  print(subStr("abc", "1", 2));
+}

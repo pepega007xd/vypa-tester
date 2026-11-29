@@ -1,0 +1,21 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 28
+// A dynamic cast is checked at run time: the variable is statically a BaseA
+// but holds a SubX instance, so the cast to the sibling class SubY fails with
+// runtime error 28.
+class BaseA : Object {
+  int p;
+}
+class SubX : BaseA {
+  int q;
+}
+class SubY : BaseA {
+  int r;
+}
+void main(void) {
+  BaseA b; b = new SubX;
+  SubY y;
+  print("before\n");
+  y = (SubY)b;
+  print("never\n");
+}

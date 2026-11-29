@@ -1,0 +1,14 @@
+// TEST-INFO required-extensions IFONLY
+//
+// IFONLY: a single embedded function call statement may replace the if
+// body block; the statement written after the if always runs exactly once,
+// even when the condition is false (proves single-statement body extent).
+void main(void) {
+  int x;
+  x = 0;
+  if (x == 0) print("zero\n");
+  print("after\n");
+  x = 1;
+  if (x == 0) print("never\n");
+  print("end\n");
+}

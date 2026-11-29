@@ -1,0 +1,22 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// this as a real parameter and as a return operand: passing this to a
+// function and returning this from a method (subsumption to the ancestor
+// return type) both denote the very same object.
+class Pair : Object {
+  int v;
+}
+void mutate(Pair p) { p.v = 99; }
+class Child : Pair {
+  Pair self(void) { return this; }
+  void touch(void) { mutate(this); }
+}
+void main(void) {
+  Child c; c = new Child;
+  Pair p; p = c.self();
+  Pair alias; alias = c;
+  print(alias == p, "\n");
+  c.touch();
+  print(c.v, "\n");
+  print(p.v, "\n");
+}

@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 13
+//
+// The embedded print requires at least one parameter; a call without
+// arguments does not match any print signature.
+void main(void) {
+  print();
+}

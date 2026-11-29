@@ -1,0 +1,6 @@
+// TEST-INFO compiler-return-code 14
+// The context pseudo-variable this exists only inside method bodies; using it
+// in a plain function is an unresolved-name semantic error.
+void main(void) {
+  Object o; o = this;
+}

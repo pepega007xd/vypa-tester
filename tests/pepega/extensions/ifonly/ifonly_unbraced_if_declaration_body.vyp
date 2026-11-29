@@ -1,0 +1,14 @@
+// TEST-INFO required-extensions IFONLY
+//
+// IFONLY: a single local variable definition may replace the if body
+// block. The declared variable is intentionally never used and never
+// redefined, because the assignment does not say whether an unbraced body
+// opens a namespace; this test only checks that the grammar accepts a
+// definition as the one-statement body (documented interpretation, see
+// report).
+void main(void) {
+  int x;
+  x = 3;
+  if (x == 3) int scratch;
+  print("ok\n");
+}

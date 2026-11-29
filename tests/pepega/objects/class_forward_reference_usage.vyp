@@ -1,0 +1,18 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// Class identifiers are visible everywhere in the source code: Holder uses
+// class Late as a field type and both classes are used before their textual
+// definitions.
+void main(void) {
+  Holder h; h = new Holder;
+  Late l; l = new Late;
+  h.l = l;
+  Late t; t = h.l;
+  print(t.tag(), "\n");
+}
+class Holder : Object {
+  Late l;
+}
+class Late : Object {
+  string tag(void) { return "late-ok"; }
+}

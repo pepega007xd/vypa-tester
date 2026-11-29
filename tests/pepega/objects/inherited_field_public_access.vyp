@@ -1,0 +1,22 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// Inherited instance variables stay public in descendants: they are read and
+// written through the object variable, through this in inherited methods and
+// through this in own methods.
+class BField : Object {
+  int bv;
+  void setB(int x) { this.bv = x; }
+}
+class DField : BField {
+  int dv;
+  int bumpBoth(void) { this.bv = this.bv + 1; this.dv = this.dv + 10; return this.bv + this.dv; }
+}
+void main(void) {
+  DField d; d = new DField;
+  d.bv = 3;
+  d.dv = d.bv * 2;
+  print(d.bv, " ", d.dv, "\n");
+  print(d.bumpBoth(), "\n");
+  d.setB(9);
+  print(d.bv, " ", d.dv, "\n");
+}

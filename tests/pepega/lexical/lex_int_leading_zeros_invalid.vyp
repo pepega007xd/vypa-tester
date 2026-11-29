@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 11
+// integer literals must not carry superfluous leading zeros
+void main(void) {
+  int x;
+  x = 007;
+  print(x, "\n");
+}

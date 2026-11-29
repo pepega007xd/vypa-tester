@@ -1,0 +1,10 @@
+// TEST-INFO compiler-return-code 13
+//
+// Call-signature incompatibility: once expects no parameters but the
+// call supplies one real argument.
+void once(void) {
+  print("once\n");
+}
+void main(void) {
+  once(1);
+}

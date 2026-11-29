@@ -1,0 +1,10 @@
+// TEST-INFO compiler-return-code 13
+// Identity comparison is defined for two object operands of compatible type;
+// comparing an object with an integer is a type incompatibility.
+class Thing : Object {
+  int v;
+}
+void main(void) {
+  Thing t; t = new Thing;
+  if (t == 5) { print("yes\n"); } else { print("no\n"); }
+}

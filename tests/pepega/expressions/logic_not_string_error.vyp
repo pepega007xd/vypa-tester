@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 13
+//
+// Logical operators accept int (and object) operands only; negation of a
+// string is a type incompatibility.
+void main(void) {
+  print(!"a");
+}

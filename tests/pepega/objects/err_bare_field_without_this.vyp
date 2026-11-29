@@ -1,0 +1,11 @@
+// TEST-INFO compiler-return-code 14
+// Inside a method body every instance variable access must be qualified with
+// this or super; a bare field name is an undefined variable.
+class C : Object {
+  int v;
+  void m(void) { v = 1; }
+}
+void main(void) {
+  C c; c = new C;
+  c.m();
+}

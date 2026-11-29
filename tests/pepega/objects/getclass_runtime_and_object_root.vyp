@@ -1,0 +1,20 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// getClass returns the run-time class name, not the static type of the
+// variable; the embedded root class Object can be instantiated directly.
+class Alpha : Object {
+  int padA;
+}
+class Beta : Alpha {
+  int padB;
+}
+void main(void) {
+  Alpha a; a = new Beta;
+  print(a.getClass(), "\n");
+  Object o; o = a;
+  print(o.getClass(), "\n");
+  Object r; r = new Object;
+  print(r.getClass(), "\n");
+  Alpha d; d = new Alpha;
+  print(d.getClass(), "\n");
+}

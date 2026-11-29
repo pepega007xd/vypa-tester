@@ -1,0 +1,10 @@
+// TEST-INFO compiler-return-code 12
+// semantic type error (string variable assigned an int) comes first in the
+// token order, but the syntax error (missing expression) later in the file
+// still wins: syntactic > semantic priority
+void main(void) {
+  int x;
+  string s;
+  s = 1;
+  x = ;
+}

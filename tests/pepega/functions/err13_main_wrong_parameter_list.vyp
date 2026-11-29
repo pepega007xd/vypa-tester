@@ -1,0 +1,9 @@
+// TEST-INFO compiler-return-code 13
+//
+// main declared with a wrong parameter list: the type signature
+// `void main(int a)` is incompatible with the mandatory `void main(void)`,
+// so this is an incompatibility of types in the function type signature (13),
+// not a missing-main definition error.
+void main(int a) {
+  print(a, "\n");
+}

@@ -1,0 +1,13 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// Methods may be referenced before their definition inside the class body:
+// start calls stepB defined later, stepB and stepA are mutually recursive.
+class Fwd : Object {
+  int start(void) { return this.stepB(4); }
+  int stepB(int x) { if (x <= 0) { return 0; } else { return 2 + this.stepA(x - 1); } }
+  int stepA(int x) { return this.stepB(x); }
+}
+void main(void) {
+  Fwd f; f = new Fwd;
+  print(f.start(), "\n");
+}

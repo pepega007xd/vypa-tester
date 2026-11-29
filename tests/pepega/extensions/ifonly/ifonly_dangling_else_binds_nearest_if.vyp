@@ -1,0 +1,17 @@
+// TEST-INFO required-extensions IFONLY
+//
+// IFONLY: with an unbraced if body, a following else binds to the nearest
+// if (C-style dangling else, footnote 9 of the assignment). With a=1,b=0
+// the else therefore belongs to the inner if and prints; with a=0 the
+// outer if has no else of its own and nothing is printed. An else bound to
+// the outer if instead would print nothing in the first case and "Bno2"
+// in the second, so this test pins down the pairing.
+void main(void) {
+  int a, b;
+  a = 1;
+  b = 0;
+  if (a > 0) if (b > 0) print("AB\n"); else print("Bno\n");
+  a = 0;
+  if (a > 0) if (b > 0) print("AB2\n"); else print("Bno2\n");
+  print("end\n");
+}

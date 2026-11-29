@@ -1,0 +1,28 @@
+// TEST-INFO required-extensions IFONLY,MINUS,SHORTEVAL
+//
+// Combined IFONLY + MINUS + SHORTEVAL: an unbraced then body containing a
+// nested if whose dangling else binds to the nearest if, with the else
+// body evaluating a short-circuited && expression; the second if is false
+// at the top, so (the else belonging to the inner if) nothing runs at all;
+// later statements combine unary minus precedence with a short-circuit.
+// An else bound to the outer if, or full evaluation of &&, would print a
+// different sequence.
+int f(int v) {
+  print("f(", v, ")\n");
+  return v;
+}
+void main(void) {
+  int a, b, r;
+  r = 9;
+  a = 1;
+  b = 0;
+  if (a > 0) if (b > 0) print("AB\n"); else r = f(0) && f(1);
+  print("r=", r, "\n");
+  a = 0;
+  if (a > 0) if (b > 0) print("AB2\n"); else r = f(1) || f(0);
+  r = -2 + 3;
+  print("r=", r, "\n");
+  if (r > 0) r = -f(1) + 10;
+  print("r=", r, "\n");
+  print("end\n");
+}

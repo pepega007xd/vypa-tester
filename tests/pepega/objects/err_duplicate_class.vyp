@@ -1,0 +1,12 @@
+// TEST-INFO compiler-return-code 14
+// Every class has to be defined exactly once; a second definition of the same
+// class name is a multiple-definition semantic error even though the two
+// bodies differ.
+class Twice : Object {
+  int v;
+}
+class Twice : Object {
+  string w;
+}
+void main(void) {
+}

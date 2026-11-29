@@ -1,0 +1,19 @@
+// TEST-INFO required-extensions SHORTEVAL
+//
+// SHORTEVAL: a member access inside a skipped right operand never runs, so
+// a null (undefined) object as the left operand of && guards the field
+// access instead of causing runtime error 28; once the object exists, the
+// guarded access is evaluated and its truthy int value canonicalizes to 1.
+class C : Object {
+  int dummy;
+}
+void main(void) {
+  C c;
+  int r;
+  r = c && c.dummy;
+  print(r, "\n");
+  c = new C;
+  c.dummy = 7;
+  r = c && c.dummy;
+  print(r, "\n");
+}

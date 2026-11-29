@@ -1,0 +1,32 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// Subsumption in assignments (direct Animal-to-Object and indirect
+// Puppy-to-Animal), in object parameters (direct Dog-to-Animal and indirect
+// Puppy-to-Animal) and in object return values (direct Dog-to-Animal and
+// indirect Puppy-to-Animal); the run-time class is preserved in every case.
+class Animal : Object {
+  string kind(void) { return "animal"; }
+}
+class Dog : Animal {
+  string kind(void) { return "dog"; }
+}
+class Puppy : Dog {
+  string kind(void) { return "puppy"; }
+}
+void show(Animal a) { print(a.kind(), "\n"); }
+Animal makeAnimal(void) { Dog d; d = new Dog; return d; }
+Animal makePuppyAsAnimal(void) { Puppy p; p = new Puppy; return p; }
+void main(void) {
+  Animal a; a = new Puppy;
+  print(a.kind(), "\n");
+  Object o; o = a;
+  Puppy p; p = new Puppy;
+  show(p);
+  Dog dg; dg = new Dog;
+  show(dg);
+  Animal made; made = makeAnimal();
+  print(made.kind(), "\n");
+  print(o.getClass(), "\n");
+  Animal indirect; indirect = makePuppyAsAnimal();
+  print(indirect.kind(), "\n");
+}

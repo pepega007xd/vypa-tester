@@ -1,0 +1,21 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// == and != accept any two object-typed operands regardless of their specific
+// static classes; no inheritance relationship between the operand types is
+// required. The comparison follows only the run-time chunk identity: two
+// distinct objects differ, and two zero references (both chunk id 0) are
+// equal.
+class Left : Object {
+}
+class Right : Object {
+}
+void main(void) {
+  Left left; left = new Left;
+  Right right; right = new Right;
+  print(left == right, "\n");
+  print(left != right, "\n");
+  Left nullLeft;
+  Right nullRight;
+  print(nullLeft == nullRight, "\n");
+  print(nullLeft != nullRight, "\n");
+}

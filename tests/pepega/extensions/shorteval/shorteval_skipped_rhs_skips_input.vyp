@@ -1,0 +1,15 @@
+// TEST-INFO required-extensions SHORTEVAL
+//
+// SHORTEVAL: a skipped right operand has no effect at all - the readInt()
+// call in the skipped right operand of && must not consume any input, so
+// the following readString() still reads the first line of the input
+// ("42"). A compiler that evaluated the skipped operand would consume
+// "42" first and print "hello" instead.
+void main(void) {
+  int r;
+  string s;
+  r = 0 && readInt();
+  print(r, "\n");
+  s = readString();
+  print(s, "\n");
+}

@@ -1,0 +1,6 @@
+// TEST-INFO compiler-return-code 14
+//
+// A program with no global definitions at all is missing the mandatory
+// main function, which is a semantic error. (Whether the grammar even
+// accepts a zero-definition program is unspecified; a syntax error 12
+// would be a defensible alternative, see ambiguities.)

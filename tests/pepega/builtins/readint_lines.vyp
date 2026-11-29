@@ -1,0 +1,12 @@
+//
+// readInt reads one line of stdin as a 64-bit signed integer; negative
+// values are supported and every call consumes exactly one line.
+// stdin: 41, -5, 3, 4 -> output "42 -5 34".
+void main(void) {
+  int a, b, c, d;
+  a = readInt();
+  b = readInt();
+  c = readInt();
+  d = readInt();
+  print(a + 1, " ", b, " ", c * 10 + d, "\n");
+}

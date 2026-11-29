@@ -1,0 +1,18 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 28
+// Invoking a method on a function call result that is the default zero
+// reference dereferences an undefined chunk: runtime error 28 after the
+// output produced before the fault. Method invocation accepts a general
+// co_expr receiver (section 4.6); field access on a call result is not
+// guaranteed by the specification, so the method reads the field through
+// this internally.
+class Node : Object {
+  int v;
+  int get(void) { return this.v; }
+}
+Node makeNull(void) { int x; x = 1; }
+void main(void) {
+  print("before\n");
+  print(makeNull().get(), "\n");
+  print("never\n");
+}

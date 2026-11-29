@@ -1,0 +1,25 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// A class identifier is visible everywhere in the source code, so a class may
+// inherit from a superclass that is defined later in the file ("already
+// defined" is interpreted semantically, not lexically; cf. sections 3.1, 4
+// and 4.5). The descendant also exercises the inherited field, an overridden
+// method and dynamic dispatch through a base class variable.
+class Son : Father {
+  int s;
+  string tag(void) { return "son"; }
+}
+class Father : Object {
+  int f;
+  string tag(void) { return "father"; }
+}
+void main(void) {
+  Son s; s = new Son;
+  s.f = 5;
+  s.s = 6;
+  print(s.f, " ", s.s, "\n");
+  print(s.tag(), "\n");
+  Father fb; fb = s;
+  print(fb.getClass(), "\n");
+  print(fb.tag(), "\n");
+}

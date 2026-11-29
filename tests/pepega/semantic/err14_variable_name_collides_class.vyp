@@ -1,0 +1,9 @@
+// TEST-INFO compiler-return-code 14
+//
+// A local variable must not be defined with the name of an existing
+// class (minimal empty class used only as a name source).
+class Widget : Object {
+}
+void main(void) {
+  int Widget;
+}

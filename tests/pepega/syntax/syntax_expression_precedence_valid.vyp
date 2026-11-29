@@ -1,0 +1,16 @@
+// TEST-INFO compiler-return-code 0
+// operator precedence and left associativity per the assignment operator table
+void main(void) {
+  print(1 + 2 * 3, "\n");
+  print((1 + 2) * 3, "\n");
+  print(10 - 3 - 2, "\n");
+  print(20 / 2 / 5, "\n");
+  print(1 < 2 == 1, "\n");
+  print(3 <= 3, "\n");
+  print("a" != "b", "\n");
+  print(!0, "\n");
+  print(!5, "\n");
+  print(1 && 0 || 1, "\n");
+  print("a" + "b" + "c", "\n");
+  print(length("abcd") == 4, "\n");
+}

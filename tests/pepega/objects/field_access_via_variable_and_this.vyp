@@ -1,0 +1,22 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// Public instance variables are read and written through an object variable
+// (r.id form) and through this inside method bodies.
+class Box : Object {
+  int v;
+  void setV(int x) { this.v = x; }
+  int getV(void) { return this.v; }
+  int bump(void) { this.v = this.v + 1; return this.v; }
+}
+void main(void) {
+  Box b; b = new Box;
+  print(b.v, "\n");
+  b.v = 5;
+  print(b.v, "\n");
+  b.setV(9);
+  print(b.getV(), "\n");
+  print(b.bump(), "\n");
+  print(b.v, "\n");
+  b.v = b.v + 100;
+  print(b.v, "\n");
+}

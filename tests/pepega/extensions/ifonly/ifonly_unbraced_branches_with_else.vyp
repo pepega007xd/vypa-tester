@@ -1,0 +1,14 @@
+// TEST-INFO required-extensions IFONLY
+//
+// IFONLY interpretation (documented in the report): a single statement may
+// replace the block in the then branch and in the else branch alike, as in
+// C. All three shapes must therefore compile: unbraced then with a braced
+// else, braced then with an unbraced else, and both branches unbraced.
+void main(void) {
+  int x;
+  x = 1;
+  if (x == 1) print("one\n"); else { print("not-one\n"); }
+  if (x == 2) { print("two\n"); } else print("not-two\n");
+  if (x == 3) print("three\n"); else print("not-three\n");
+  print("end\n");
+}

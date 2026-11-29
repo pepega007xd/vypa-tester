@@ -1,0 +1,10 @@
+// TEST-INFO compiler-return-code 13
+//
+// A real parameter of unexpected type: a string literal is passed to an
+// int parameter.
+int doubleIt(int n) {
+  return n * 2;
+}
+void main(void) {
+  print(doubleIt("str"), "\n");
+}

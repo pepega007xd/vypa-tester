@@ -1,0 +1,11 @@
+// TEST-INFO required-extensions IFONLY
+// TEST-INFO compiler-return-code 12
+//
+// IFONLY: an else clause without a matching if is a syntax error. The
+// else here follows an assignment statement, not an if.
+void main(void) {
+  int x;
+  x = 1;
+  x = 2;
+  else { x = 3; }
+}

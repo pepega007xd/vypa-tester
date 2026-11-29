@@ -1,0 +1,12 @@
+// TEST-INFO compiler-return-code 0
+// function called before its later definition; parameters, return value, recursion
+void main(void) {
+  print(fact(5), "\n");
+}
+int fact(int n) {
+  if (n < 2) {
+    return 1;
+  } else {
+    return n * fact(n - 1);
+  }
+}

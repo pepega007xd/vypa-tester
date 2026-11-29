@@ -1,0 +1,16 @@
+// TEST-INFO required-extensions MINUS
+// TEST-INFO compiler-return-code 13
+//
+// MINUS: unary minus and plus require an int operand; applying either to a
+// string is a type incompatibility (semantic error 13). The later snippets
+// document the same for a string literal and for -(string)5, where the
+// priority-9 cast binds tighter and yields a string. Only the first error
+// is guaranteed to be reported.
+void main(void) {
+  string s;
+  int x;
+  s = "abc";
+  x = -s;
+  x = +"abc";
+  x = -(string)5;
+}

@@ -1,0 +1,6 @@
+// TEST-INFO compiler-return-code 0
+// string literals: all four escape sequences, six-digit hex escapes, printable chars
+void main(void) {
+  print("tab[\t]nl[\n]bs[\\]dq[\"] sp[ ]tilde[~]\n");
+  print("hex[\x000041\x000062\x00007e]\n");
+}

@@ -1,0 +1,9 @@
+// TEST-INFO compiler-return-code 14
+// Every method has to be defined exactly once; two identical signatures in
+// one class collide (this stays invalid even with overloading extensions).
+class Dup : Object {
+  int f(void) { return 1; }
+  int f(void) { return 2; }
+}
+void main(void) {
+}

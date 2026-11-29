@@ -1,0 +1,16 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// Direct recursion of a void function: the recursive call is used as a
+// statement and the recursion terminates through the else branch.
+void countdown(int n) {
+  if (n > 0) {
+    print(n, "\n");
+    countdown(n - 1);
+  } else {
+    print("go\n");
+  }
+}
+void main(void) {
+  countdown(3);
+}

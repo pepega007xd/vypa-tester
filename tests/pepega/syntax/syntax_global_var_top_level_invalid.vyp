@@ -1,0 +1,6 @@
+// TEST-INFO compiler-return-code 12
+// only function and class definitions may appear at the top level
+int g;
+void main(void) {
+  g = 1;
+}

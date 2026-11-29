@@ -1,0 +1,23 @@
+// TEST-INFO compiler-return-code 0
+// while loop and nested if-else statements; every body is a braced block
+void main(void) {
+  int i;
+  i = 0;
+  while (i < 3) {
+    if (i == 1) {
+      print("one\n");
+    } else {
+      print(i, "\n");
+    }
+    i = i + 1;
+  }
+  if (i > 2) {
+    if (i == 3) {
+      print("three\n");
+    } else {
+      print("big\n");
+    }
+  } else {
+    print("small\n");
+  }
+}

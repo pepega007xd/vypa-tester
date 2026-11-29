@@ -1,0 +1,14 @@
+//
+// Negative int values arise from binary subtraction (literals are
+// nonnegative and there is no unary minus in the core language).
+// Integer division truncates toward zero: -7/2 = -3, 7/-2 = -3,
+// -7/-2 = 3 and -9/4 = -2 (not -3).
+// Expected output: -12, 6, -3, -3, 3, -2.
+void main(void) {
+  print((0 - 3) * 4, "\n");
+  print((0 - 2) * (0 - 3), "\n");
+  print((0 - 7) / 2, "\n");
+  print(7 / (0 - 2), "\n");
+  print((0 - 7) / (0 - 2), "\n");
+  print((0 - 9) / 4, "\n");
+}

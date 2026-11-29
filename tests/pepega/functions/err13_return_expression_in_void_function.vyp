@@ -1,0 +1,10 @@
+// TEST-INFO compiler-return-code 13
+//
+// A void function may only be exited with a bare return; returning an
+// int value from it is a type incompatibility.
+void badVoid(void) {
+  return 5;
+}
+void main(void) {
+  print("unreachable\n");
+}

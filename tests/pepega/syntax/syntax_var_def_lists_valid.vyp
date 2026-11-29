@@ -1,0 +1,20 @@
+// TEST-INFO compiler-return-code 0
+// variable definition lists for int, string and class types
+class Box : Object {
+  int tag;
+}
+void main(void) {
+  int a, b, c;
+  string s, t;
+  Box x, y;
+  a = 1;
+  b = 2;
+  c = a + b;
+  s = "hi";
+  t = s + "!";
+  x = new Box;
+  y = x;
+  x.tag = c;
+  print(c, "\n", t, "\n");
+  print(x.tag == y.tag, "\n");
+}

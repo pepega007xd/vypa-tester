@@ -1,0 +1,6 @@
+// TEST-INFO compiler-return-code 0
+// line comments may contain any characters and hide code-like junk: int x = ; " @@@
+void main(void) { // trailing comment with @@@ symbols
+  print("ok\n"); // another one
+}
+// comment on the last line of the file

@@ -1,0 +1,8 @@
+// TEST-INFO compiler-return-code 13
+//
+// Assignment requires compatible types: an int value cannot be assigned
+// to a string variable without an explicit cast.
+void main(void) {
+  string s;
+  s = 5;
+}

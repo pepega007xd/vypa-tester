@@ -1,0 +1,9 @@
+// TEST-INFO compiler-return-code 14
+// The superior named in a class definition has to be a defined class; an
+// unknown identifier as the superclass is a missing-definition semantic
+// error (unresolved name).
+class Orphan : NoSuchAncestor {
+  int v;
+}
+void main(void) {
+}

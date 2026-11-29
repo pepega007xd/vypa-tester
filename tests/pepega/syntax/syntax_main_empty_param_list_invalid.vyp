@@ -1,0 +1,5 @@
+// TEST-INFO compiler-return-code 12
+// an empty parameter list must be written as void in definitions
+void main() {
+  print("x\n");
+}

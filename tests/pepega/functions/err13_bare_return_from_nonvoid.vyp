@@ -1,0 +1,10 @@
+// TEST-INFO compiler-return-code 13
+//
+// A non-void function must return a value of its declared type: a bare
+// return; provides no value, which is a type incompatibility.
+int noValue(void) {
+  return;
+}
+void main(void) {
+  print("unreachable\n");
+}

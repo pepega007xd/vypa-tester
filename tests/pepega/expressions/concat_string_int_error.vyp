@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 13
+//
+// Operator + either adds two ints or concatenates two strings; mixing a
+// string with an int is a type incompatibility.
+void main(void) {
+  print("a" + 1);
+}

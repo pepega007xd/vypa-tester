@@ -1,0 +1,19 @@
+// TEST-INFO required-extensions MINUS
+//
+// MINUS: consecutive +/- lexemes with no whitespace between them remain
+// separate prefix and binary operators. VYPlanguage has no ++ or --
+// operators, so a--b is a - (-b), a+-b is a + (-b), a---b is a - (-(-b)),
+// and --5 / +-5 are the prefix chains -(-5) = 5 and +(-5) = -5; none of
+// them may be read as an increment or decrement.
+void main(void) {
+  int a;
+  int b;
+  a = 10;
+  b = 3;
+  print(--5, "\n");
+  print(+-5, "\n");
+  print(a--b, "\n");
+  print(a+-b, "\n");
+  print(a---b, "\n");
+  print(2--3*4, "\n");
+}

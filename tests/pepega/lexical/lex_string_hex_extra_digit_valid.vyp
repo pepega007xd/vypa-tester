@@ -1,0 +1,6 @@
+// TEST-INFO compiler-return-code 0
+// a hexadecimal escape consumes exactly six digits: the digit right after it
+// ("1" here) is an ordinary printable character of the string
+void main(void) {
+  print("\x0000411\n");
+}

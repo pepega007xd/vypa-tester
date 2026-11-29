@@ -1,0 +1,11 @@
+// TEST-INFO compiler-return-code 12
+// After this or super and the dot only an instance variable id or a method id
+// may follow, so this.this cannot be parsed (no cascading of this/super).
+class C : Object {
+  int v;
+  void m(void) { this.this.v = 1; }
+}
+void main(void) {
+  C c; c = new C;
+  c.m();
+}

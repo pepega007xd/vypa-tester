@@ -1,0 +1,18 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// super.getClass() resolves getClass in the ancestor class but keeps the
+// context object itself as the receiver, so it still reports the actual
+// run-time subclass, not the lexical parent class.
+class MidS : Object {
+  string viaSuper(void) { return super.getClass(); }
+}
+class LeafS : MidS {
+  int pad;
+}
+void main(void) {
+  LeafS l; l = new LeafS;
+  print(l.viaSuper(), "\n");
+  print(l.getClass(), "\n");
+  MidS m; m = l;
+  print(m.viaSuper(), "\n");
+}

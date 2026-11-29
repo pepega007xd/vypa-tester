@@ -1,0 +1,10 @@
+// TEST-INFO compiler-return-code 14
+// this resolves members of the context object class hierarchy; a call to a
+// method that exists nowhere in the chain is a missing-definition error.
+class Thing : Object {
+  void m(void) { this.nosuch(); }
+}
+void main(void) {
+  Thing t; t = new Thing;
+  t.m();
+}

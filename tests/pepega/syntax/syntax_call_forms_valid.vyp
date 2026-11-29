@@ -1,0 +1,17 @@
+// TEST-INFO compiler-return-code 0
+// call forms: empty argument list for a void-parameter function, primitive and nested arguments
+void noargs(void) {
+  print("noargs\n");
+}
+int twice(int v) {
+  return v * 2;
+}
+string greet(string who) {
+  return "hey " + who;
+}
+void main(void) {
+  noargs();
+  print(twice(21), "\n");
+  print(greet("bob"), "\n");
+  print(twice(twice(2)), "\n");
+}

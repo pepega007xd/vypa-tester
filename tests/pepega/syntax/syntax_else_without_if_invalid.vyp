@@ -1,0 +1,9 @@
+// TEST-INFO compiler-return-code 12
+// else cannot appear without a preceding if
+void main(void) {
+  int x;
+  x = 1;
+  else {
+    x = 2;
+  }
+}

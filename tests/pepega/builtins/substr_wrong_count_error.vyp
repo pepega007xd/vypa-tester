@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 13
+//
+// subStr takes exactly three parameters; a call with only two arguments
+// does not match the embedded signature.
+void main(void) {
+  print(subStr("abc", 1));
+}

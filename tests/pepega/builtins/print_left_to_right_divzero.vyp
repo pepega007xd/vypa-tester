@@ -1,0 +1,9 @@
+// TEST-INFO interpreter-return-code 27
+//
+// Real parameters are evaluated from left to right; the division by zero
+// in the first argument aborts the interpretation with code 27 before
+// print writes anything, so none of the later arguments may appear on
+// stdout either.
+void main(void) {
+  print(1 / 0, "a", 2 + 3, "\n");
+}

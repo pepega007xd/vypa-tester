@@ -1,0 +1,18 @@
+// TEST-INFO required-extensions IFONLY
+// TEST-INFO compiler-return-code 12
+//
+// IFONLY: an if whose then body is missing (the else keyword appears
+// immediately after the condition) is a syntax error; the second, unused
+// snippet documents that a missing else body after a braced then block is
+// also a syntax error. Only the first error is guaranteed to be reported.
+void main(void) {
+  int x;
+  x = 1;
+  if (x > 0)
+  else {
+    x = 2;
+  }
+  if (x > 0) {
+    x = 3;
+  } else
+}

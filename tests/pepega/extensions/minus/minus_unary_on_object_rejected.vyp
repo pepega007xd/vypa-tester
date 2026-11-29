@@ -1,0 +1,15 @@
+// TEST-INFO required-extensions MINUS
+// TEST-INFO compiler-return-code 13
+//
+// MINUS: unary minus and plus require an int operand; applying either to
+// an object (here an undefined zero-reference variable of a user class) is
+// a type incompatibility (semantic error 13), independent of the value.
+class C : Object {
+  int dummy;
+}
+void main(void) {
+  C c;
+  int x;
+  x = -c;
+  x = +c;
+}

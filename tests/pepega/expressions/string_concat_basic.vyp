@@ -1,0 +1,14 @@
+//
+// Operator + concatenates two strings; the empty string is a neutral
+// element and concatenation chains build longer strings.
+// Expected output: foobar, abcdef, x, x, (empty line), abc!.
+void main(void) {
+  print("foo" + "bar", "\n");
+  print("ab" + "cd" + "ef", "\n");
+  print("" + "x", "\n");
+  print("x" + "", "\n");
+  print("" + "", "\n");
+  string s;
+  s = "a" + "b" + "c";
+  print(s + "!", "\n");
+}

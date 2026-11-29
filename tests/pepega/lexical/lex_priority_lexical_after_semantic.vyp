@@ -1,0 +1,10 @@
+// TEST-INFO compiler-return-code 11
+// semantic type error (string variable assigned an int) comes first in the
+// token order, but the lexical error (@) later in the file still wins:
+// lexical > semantic priority
+void main(void) {
+  int x;
+  string s;
+  s = 1;
+  x = 1 @ 2;
+}

@@ -1,0 +1,11 @@
+// TEST-INFO interpreter-return-code 27
+//
+// Division by zero through a variable whose value is 0 (computed by
+// subtraction). Output produced before the faulty division stays on
+// stdout; the interpreter exits with code 27.
+void main(void) {
+  print("before\n");
+  int z;
+  z = 1 - 1;
+  print(10 / z, "never printed");
+}

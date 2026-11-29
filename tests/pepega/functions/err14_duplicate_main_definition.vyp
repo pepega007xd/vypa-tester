@@ -1,0 +1,10 @@
+// TEST-INFO compiler-return-code 14
+//
+// Two definitions of main with identical signatures: every function must
+// be defined exactly once (also invalid when OVERLOAD is implemented).
+void main(void) {
+  print("first\n");
+}
+void main(void) {
+  print("second\n");
+}

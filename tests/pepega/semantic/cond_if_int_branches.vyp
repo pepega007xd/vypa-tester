@@ -1,0 +1,16 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// Any non-zero int condition is true and 0 is false in if statements.
+void main(void) {
+  if (0) {
+    print("a\n");
+  } else {
+    print("b\n");
+  }
+  if (3) {
+    print("c\n");
+  } else {
+    print("d\n");
+  }
+}

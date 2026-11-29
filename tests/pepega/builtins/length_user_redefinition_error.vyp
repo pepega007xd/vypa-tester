@@ -1,0 +1,14 @@
+// TEST-INFO compiler-return-code 14
+//
+// Embedded functions are provided definitions: a user definition of the
+// same name is a multiple-definition error. Every function has to be
+// defined exactly once (Section 4.2), the embedded functions already
+// exist without any previous definition (Section 4.8), and print is the
+// only embedded function whose overloading is explicitly allowed. The
+// signature deliberately matches the embedded int length(string).
+int length(string s) {
+  return 0;
+}
+void main(void) {
+  print(length("abc"));
+}

@@ -1,0 +1,8 @@
+// TEST-INFO compiler-return-code 0
+// comment openers and closer inside string literals are ordinary printable
+// characters, not comments
+void main(void) {
+  print("a/*b", "\n");
+  print("c//d", "\n");
+  print("e*/f", "\n");
+}

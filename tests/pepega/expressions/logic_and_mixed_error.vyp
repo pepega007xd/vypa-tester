@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 13
+//
+// Operator && needs int (or object) operands on both sides; an int on
+// the left and a string on the right is a type incompatibility.
+void main(void) {
+  print(1 && "b");
+}

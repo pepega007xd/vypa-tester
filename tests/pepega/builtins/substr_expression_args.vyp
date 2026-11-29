@@ -1,0 +1,15 @@
+//
+// All subStr arguments may be arbitrary expressions; typical patterns
+// are lengths computed from length() and indices near the string end.
+// Expected output: [cdef] [fg] [abcdefg!] [ll].
+void main(void) {
+  string s;
+  int i, n;
+  s = "abcdefg";
+  i = 2;
+  n = length(s) - i - 1;
+  print("[", subStr(s, i, n), "]\n");
+  print("[", subStr(s, length(s) - 2, 2), "]\n");
+  print("[", subStr(s + "!", 0, 8), "]\n");
+  print("[", subStr("hello", 1 + 1, 5 - 3), "]\n");
+}

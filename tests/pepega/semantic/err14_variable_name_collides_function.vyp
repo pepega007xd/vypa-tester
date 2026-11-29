@@ -1,0 +1,10 @@
+// TEST-INFO compiler-return-code 14
+//
+// A local variable must not be defined with the name of an existing
+// function.
+int f(void) {
+  return 1;
+}
+void main(void) {
+  int f;
+}

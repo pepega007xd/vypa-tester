@@ -1,0 +1,12 @@
+// TEST-INFO compiler-return-code 14
+//
+// Global definitions are visible in the whole program regardless of
+// their order: a local must not take the name of a function defined
+// later in the source, just like one defined earlier.
+void main(void) {
+  int helper;
+  helper = 1;
+}
+int helper(void) {
+  return 2;
+}

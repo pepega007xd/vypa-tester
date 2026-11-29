@@ -1,0 +1,16 @@
+// TEST-INFO compiler-return-code 0
+// keywords are case-sensitive: differently cased spellings are ordinary identifiers
+void main(void) {
+  int If, While, New, Class_, Return;
+  If = 1;
+  While = 2;
+  New = 3;
+  Class_ = 4;
+  Return = 5;
+  print(If + While + New + Class_ + Return, "\n");
+  string String, Super_, This0;
+  String = "s";
+  Super_ = "S";
+  This0 = "t";
+  print(String + Super_ + This0, "\n");
+}

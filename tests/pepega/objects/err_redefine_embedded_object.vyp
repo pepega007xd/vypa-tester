@@ -1,0 +1,11 @@
+// TEST-INFO compiler-return-code 14
+// Object is the embedded root class of every program; a user class with the
+// same name is a multiple-definition semantic error.
+class MyBase : Object {
+  int b;
+}
+class Object : MyBase {
+  int v;
+}
+void main(void) {
+}

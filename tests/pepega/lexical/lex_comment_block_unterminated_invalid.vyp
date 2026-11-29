@@ -1,0 +1,6 @@
+// TEST-INFO compiler-return-code 11
+// block comment never closed before the end of the file
+void main(void) {
+  /* unterminated comment
+  print("never\n");
+}

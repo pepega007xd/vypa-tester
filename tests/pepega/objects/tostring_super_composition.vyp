@@ -1,0 +1,22 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// Overriding toString with super.toString() composition (spec example 5.4
+// style with fixed values), ancestor constructor run, and dynamic dispatch of
+// toString through an inherited method.
+class Shape : Object {
+  int id;
+  void Shape(void) { this.id = 7; }
+  string toString(void) { return "shape"; }
+  string describe(void) { return this.toString() + "!"; }
+}
+class Rect : Shape {
+  int w;
+  void Rect(void) { this.w = 5; }
+  string toString(void) { return super.toString() + "/rect"; }
+}
+void main(void) {
+  Rect r; r = new Rect;
+  print(r.toString(), "\n");
+  print(r.describe(), "\n");
+  print(r.id, " ", r.w, "\n");
+}

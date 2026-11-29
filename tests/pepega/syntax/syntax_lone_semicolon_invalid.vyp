@@ -1,0 +1,5 @@
+// TEST-INFO compiler-return-code 12
+// a lone semicolon matches no statement form of the language
+void main(void) {
+  ;
+}

@@ -1,0 +1,13 @@
+// TEST-INFO compiler-return-code 14
+//
+// Two definitions of the same user function with identical signatures
+// (an exact duplicate stays invalid even under OVERLOAD).
+int f(void) {
+  return 1;
+}
+int f(void) {
+  return 2;
+}
+void main(void) {
+  print(f(), "\n");
+}

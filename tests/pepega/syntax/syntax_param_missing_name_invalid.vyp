@@ -1,0 +1,9 @@
+// TEST-INFO compiler-return-code 12
+// every formal parameter is data_type id: an identifier is required after the
+// parameter type
+int f(int) {
+  return 0;
+}
+void main(void) {
+  print(f(1), "\n");
+}

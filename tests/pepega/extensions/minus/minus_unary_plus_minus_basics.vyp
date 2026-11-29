@@ -1,0 +1,20 @@
+// TEST-INFO required-extensions MINUS
+//
+// MINUS: prefix unary minus and plus (priority 8) on int literals and
+// variables. The (string) cast has priority 9 and therefore binds tighter,
+// so (string)-5 casts the negative value -5 and prints "-5" (INT2STRING of
+// a negative number keeps the sign, cf. the -15 example in the assignment).
+void main(void) {
+  int a;
+  int b;
+  a = 5;
+  b = -a;
+  print(b, "\n");
+  print(-a, "\n");
+  print(+a, "\n");
+  print(-7, "\n");
+  print(+7, "\n");
+  print((string)-5, "\n");
+  b = -a + 2;
+  print(b, "\n");
+}

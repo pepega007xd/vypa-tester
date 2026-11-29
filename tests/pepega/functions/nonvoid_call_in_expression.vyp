@@ -1,0 +1,14 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// Non-void calls used inside expressions: return values participate in
+// arithmetic and in nested call arguments.
+int twice(int n) {
+  return n * 2;
+}
+void main(void) {
+  int a;
+  a = twice(21) + 1;
+  print(a, "\n");
+  print(twice(4) * twice(5), "\n");
+}

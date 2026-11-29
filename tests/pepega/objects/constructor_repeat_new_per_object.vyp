@@ -1,0 +1,17 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// Every new runs the whole constructor chain again; defaults and
+// constructor-initialized values belong to each object separately and each
+// allocation yields a fresh, mutually distinct object.
+class Box : Object {
+  int v;
+  void Box(void) { this.v = 1; print("ctor\n"); }
+}
+void main(void) {
+  Box a; a = new Box;
+  a.v = 99;
+  Box b; b = new Box;
+  print(a.v, " ", b.v, "\n");
+  Box c; c = new Box;
+  print(a == b, " ", b == c, " ", a == c, "\n");
+}

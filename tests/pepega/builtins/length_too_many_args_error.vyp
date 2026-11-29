@@ -1,0 +1,8 @@
+// TEST-INFO compiler-return-code 13
+//
+// length takes exactly one parameter; two arguments do not match the
+// embedded signature (the zero-argument case is covered by
+// length_wrong_count_error).
+void main(void) {
+  print(length("a", "b"));
+}

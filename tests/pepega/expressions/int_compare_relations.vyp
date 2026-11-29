@@ -1,0 +1,14 @@
+//
+// Relation operators on ints yield 1 (true) or 0 (false); for equal
+// operands the strict relations are false and the non-strict ones true.
+// Expected output: 1, 0, 1, 0, 1, 0, 1, 0.
+void main(void) {
+  print(3 < 5, "\n");
+  print(5 < 3, "\n");
+  print(5 <= 5, "\n");
+  print(6 <= 5, "\n");
+  print(7 > 2, "\n");
+  print(2 >= 3, "\n");
+  print(3 >= 3, "\n");
+  print(5 < 5, "\n");
+}

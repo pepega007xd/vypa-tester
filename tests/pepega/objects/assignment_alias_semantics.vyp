@@ -1,0 +1,22 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// Object assignment copies the reference: the target becomes an alias of the
+// source object, and later reassignment of one variable does not affect the
+// other variable.
+class Counter : Object {
+  int v;
+}
+void main(void) {
+  Counter a; Counter b;
+  a = new Counter;
+  a.v = 1;
+  b = a;
+  b.v = 2;
+  print(a.v, "\n");
+  a = new Counter;
+  print(a.v, "\n");
+  print(b.v, "\n");
+  print(a == b, "\n");
+  b = a;
+  print(a == b, "\n");
+}

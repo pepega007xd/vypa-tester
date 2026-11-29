@@ -1,0 +1,11 @@
+//
+// Logical negation accepts int operands (0 = false, any other value =
+// true) and always yields the canonical 0 or 1.
+// Expected output: 1, 0, 0, 0, 1.
+void main(void) {
+  print(!0, "\n");
+  print(!1, "\n");
+  print(!42, "\n");
+  print(!(0 - 3), "\n");
+  print(!(2 > 5), "\n");
+}

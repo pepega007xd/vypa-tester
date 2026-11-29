@@ -1,0 +1,10 @@
+// TEST-INFO compiler-return-code 14
+// Instance variables are public but must exist; writing an undefined field
+// through an object variable is a missing-definition error.
+class Thing : Object {
+  int v;
+}
+void main(void) {
+  Thing t; t = new Thing;
+  t.nosuch = 1;
+}

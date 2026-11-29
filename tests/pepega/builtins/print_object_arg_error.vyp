@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 13
+//
+// print accepts primitive types only; passing a newly created object of
+// the embedded class Object is a type incompatibility.
+void main(void) {
+  print(new Object);
+}

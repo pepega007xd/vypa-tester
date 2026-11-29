@@ -1,0 +1,19 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// Chained member access on object expressions: a field-to-field chain
+// (a.b.c) and a field-to-method chain (a.b.method()) are valid; every
+// receiver along the chain is a defined, non-null object here.
+class Inner : Object {
+  int value;
+  int read(void) { return this.value; }
+}
+class Outer : Object {
+  Inner inner;
+}
+void main(void) {
+  Outer outer; outer = new Outer;
+  Inner inner; inner = new Inner;
+  inner.value = 41;
+  outer.inner = inner;
+  print(outer.inner.value, " ", outer.inner.read(), "\n");
+}

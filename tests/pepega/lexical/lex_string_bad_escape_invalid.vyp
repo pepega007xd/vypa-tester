@@ -1,0 +1,5 @@
+// TEST-INFO compiler-return-code 11
+// \q is not one of the defined escape sequences
+void main(void) {
+  print("bad \q escape\n");
+}

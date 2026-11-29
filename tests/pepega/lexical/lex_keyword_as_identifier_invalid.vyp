@@ -1,0 +1,6 @@
+// TEST-INFO compiler-return-code 12
+// keyword return cannot be used as an identifier
+void main(void) {
+  int return;
+  return = 1;
+}

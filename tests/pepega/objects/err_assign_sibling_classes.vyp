@@ -1,0 +1,13 @@
+// TEST-INFO compiler-return-code 13
+// Sibling classes are not type compatible in either direction.
+class SA : Object {
+  int p;
+}
+class SB : Object {
+  int q;
+}
+void main(void) {
+  SA a; SB b;
+  a = new SA;
+  b = a;
+}

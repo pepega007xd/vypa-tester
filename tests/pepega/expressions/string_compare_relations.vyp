@@ -1,0 +1,18 @@
+//
+// Relation operators compare strings lexicographically and yield the
+// int 1 (true) or 0 (false). The empty string precedes every nonempty
+// string, and for equal operands the strict relations are false while
+// the non-strict ones are true. Expected output: 1, 0, 1, 1, 1, 0, 1,
+// 1, 0, 1.
+void main(void) {
+  print("abc" < "abd", "\n");
+  print("abd" < "abc", "\n");
+  print("abc" > "abb", "\n");
+  print("b" >= "a", "\n");
+  print("a" <= "a", "\n");
+  print("aa" > "ab", "\n");
+  print("m" < "mz", "\n");
+  print("" < "a", "\n");
+  print("abc" < "abc", "\n");
+  print("abc" >= "abc", "\n");
+}

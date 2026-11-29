@@ -1,0 +1,19 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// Instance variables are public: a field declared after the methods of its
+// class is still readable and writable from outside through the object
+// variable, even though its in-class scope (used through this) starts only at
+// its definition line.
+class LateFields : Object {
+  int early;
+  void setEarly(int x) { this.early = x; }
+  int getEarly(void) { return this.early; }
+  int late;
+}
+void main(void) {
+  LateFields f; f = new LateFields;
+  f.setEarly(5);
+  f.late = 7;
+  f.late = f.late + f.getEarly();
+  print(f.early, " ", f.late, "\n");
+}

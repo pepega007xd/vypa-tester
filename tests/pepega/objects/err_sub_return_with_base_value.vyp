@@ -1,0 +1,13 @@
+// TEST-INFO compiler-return-code 13
+// A function whose return type is a subclass must not return a base class
+// instance; return type compatibility follows the subsumption direction.
+class BaseA : Object {
+  int p;
+}
+class DerivedB : BaseA {
+  int q;
+}
+DerivedB make(void) { BaseA b; b = new BaseA; return b; }
+void main(void) {
+  make();
+}

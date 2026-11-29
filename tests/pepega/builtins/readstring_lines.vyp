@@ -1,0 +1,10 @@
+//
+// readString reads one whole line of stdin without the final EOL; an
+// empty input line yields the empty string.
+void main(void) {
+  string s, t, u;
+  s = readString();
+  t = readString();
+  u = readString();
+  print("[", s, "][", t, "][", u, "]\n");
+}

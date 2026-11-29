@@ -1,0 +1,6 @@
+// TEST-INFO compiler-return-code 12
+// new takes a class identifier; the primitive type keyword int is not an
+// identifier, so the program does not parse.
+void main(void) {
+  int x; x = new int;
+}

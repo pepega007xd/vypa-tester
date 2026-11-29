@@ -1,0 +1,16 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// Default return value applies to paths that fall off the end: the taken
+// branch returns 1 explicitly, the skipped path would default to 0. The
+// empty else branch keeps the program inside the core if-else syntax.
+int signLike(int n) {
+  if (n > 0) {
+    return 1;
+  } else {
+  }
+}
+void main(void) {
+  print(signLike(5), "\n");
+  print(signLike(0), "\n");
+}

@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 13
+//
+// length expects a string parameter; an int argument is a type
+// incompatibility.
+void main(void) {
+  print(length(42));
+}

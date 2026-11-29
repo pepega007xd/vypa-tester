@@ -1,0 +1,10 @@
+// TEST-INFO compiler-return-code 14
+// Multiple definitions of a variable with the same name in one scope are
+// forbidden; two instance variables with the same name collide even when
+// their primitive types differ.
+class DuplicateFields : Object {
+  int v;
+  string v;
+}
+void main(void) {
+}

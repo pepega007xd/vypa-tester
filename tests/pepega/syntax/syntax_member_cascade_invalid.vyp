@@ -1,0 +1,15 @@
+// TEST-INFO compiler-return-code 12
+// this cannot be cascaded after the dot; only a member identifier may follow
+class A : Object {
+  int v;
+  int get(void) {
+    int y;
+    y = this.this;
+    return y;
+  }
+}
+void main(void) {
+  A a;
+  a = new A;
+  print(a.get());
+}

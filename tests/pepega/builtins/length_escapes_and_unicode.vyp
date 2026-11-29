@@ -1,0 +1,17 @@
+//
+// Every escape sequence, including \xhhhhhh, denotes exactly one
+// character: "\x000041" is 'A', "\x0000e9" is the one-codepoint
+// character U+00E9 (two UTF-8 bytes), "\x01f600" is one astral-plane
+// codepoint and "\x00000a" is a newline character stored in the string.
+// Expected output: 3, 1, 1, 4, 1, 3, 1, 1, then a, EOL, b, EOL.
+void main(void) {
+  print(length("a\tb"), "\n");
+  print(length("\""), "\n");
+  print(length("\\"), "\n");
+  print(length("a\\nb"), "\n");
+  print(length("\x000041"), "\n");
+  print(length("a\x0000e9b"), "\n");
+  print(length("\x01f600"), "\n");
+  print(length("\x00000a"), "\n");
+  print("a\x00000ab", "\n");
+}

@@ -1,0 +1,21 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// The context object of a method invocation may be any object expression,
+// including a user function call result (co_expr); dynamic dispatch still
+// uses the run-time class of the returned object.
+class Greeter : Object {
+  string greet(void) { return "hi"; }
+  string who(void) { return "greeter"; }
+}
+class PoliteGreeter : Greeter {
+  string who(void) { return "polite"; }
+}
+Greeter makeGreeter(void) { Greeter g; g = new Greeter; return g; }
+Greeter makePolite(void) { PoliteGreeter p; p = new PoliteGreeter; return p; }
+Object makeObject(void) { Object o; o = new Object; return o; }
+void main(void) {
+  print(makeGreeter().greet(), "\n");
+  print(makeGreeter().who(), "\n");
+  print(makePolite().who(), "\n");
+  print(makeObject().getClass(), "\n");
+}

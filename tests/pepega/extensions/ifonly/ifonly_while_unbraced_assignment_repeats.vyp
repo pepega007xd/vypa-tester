@@ -1,0 +1,18 @@
+// TEST-INFO required-extensions IFONLY
+//
+// IFONLY: a single assignment statement may replace the while body block.
+// The final counts prove the one-statement body repeats until the
+// condition becomes false, and that the print after the loop is not part
+// of the body (it would print once per iteration otherwise).
+void main(void) {
+  int i;
+  i = 3;
+  while (i > 0) i = i - 1;
+  print(i, "\n");
+  i = 0;
+  while (i < 3) i = i + 1;
+  print(i, "\n");
+  i = 5;
+  while (i > 99) i = i + 1;
+  print(i, "\n");
+}

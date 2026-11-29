@@ -1,0 +1,14 @@
+// TEST-INFO required-extensions IFONLY
+// TEST-INFO compiler-return-code 13
+//
+// IFONLY: the new unbraced syntax does not weaken condition checking. A
+// string condition of an unbraced if is still a type incompatibility
+// (semantic error 13), exactly as for a braced if; the trailing, unused
+// snippet documents the same rule for an unbraced while condition. Only
+// the first error is guaranteed to be reported.
+void main(void) {
+  string s;
+  s = "x";
+  if (s) print("never\n");
+  while (s) print("never\n");
+}

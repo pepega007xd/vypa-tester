@@ -1,0 +1,9 @@
+// TEST-INFO compiler-return-code 12
+// if condition parentheses must be closed
+void main(void) {
+  int x;
+  x = 1;
+  if (x > 0 {
+    print("pos\n");
+  }
+}

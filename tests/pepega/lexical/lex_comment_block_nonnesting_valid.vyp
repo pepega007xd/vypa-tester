@@ -1,0 +1,6 @@
+// TEST-INFO compiler-return-code 0
+/* block comment
+   spanning several lines with // line-comment markers and an inner /* opener
+   and "quoted text" plus @ $ % junk */
+void main(void) { /* inline */ int/*c*/x; x = 4; print(x, "\n"); }
+/* trailing block comment */

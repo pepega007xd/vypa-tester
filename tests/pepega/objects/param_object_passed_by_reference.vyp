@@ -1,0 +1,21 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// Object parameters are passed by reference: field mutations through the
+// parameter persist in the caller, while primitive parameters stay passed by
+// value.
+class Counter : Object {
+  int v;
+}
+void bump(Counter c) { c.v = c.v + 1; }
+void reset(Counter c) { c.v = 0; }
+void bumpInt(int x) { x = x + 1; }
+void main(void) {
+  Counter k; k = new Counter;
+  bump(k);
+  bump(k);
+  print(k.v, "\n");
+  bumpInt(k.v);
+  print(k.v, "\n");
+  reset(k);
+  print(k.v, "\n");
+}

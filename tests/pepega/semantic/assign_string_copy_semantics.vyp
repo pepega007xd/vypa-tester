@@ -1,0 +1,13 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// Assigning a string copies it by value: changing b afterwards must not
+// affect a.
+void main(void) {
+  string a;
+  string b;
+  a = "x";
+  b = a;
+  b = b + "y";
+  print(a, b, "\n");
+}

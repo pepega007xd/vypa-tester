@@ -1,0 +1,14 @@
+// TEST-INFO compiler-return-code 13
+// Subsumption works only from descendant to ancestor; assigning a base class
+// instance to a subclass variable is a type incompatibility.
+class BaseA : Object {
+  int p;
+}
+class DerivedB : BaseA {
+  int q;
+}
+void main(void) {
+  BaseA b; DerivedB d;
+  b = new BaseA;
+  d = b;
+}

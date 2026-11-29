@@ -1,0 +1,5 @@
+// TEST-INFO compiler-return-code 11
+// raw control character (tab, ASCII 9) inside a string literal is not printable
+void main(void) {
+  print("raw	tab\n");
+}

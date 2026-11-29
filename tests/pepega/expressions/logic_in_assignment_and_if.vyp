@@ -1,0 +1,31 @@
+//
+// Logical results are canonical ints: they can be stored in int variables
+// and used as if/while conditions (0 = false, nonzero = true). All
+// operands are side-effect free, so the test does not depend on the
+// short evaluation extension.
+// Expected output: 1, 0, 0, T, F, 2.
+void main(void) {
+  int x;
+  x = 2 && 3;
+  print(x, "\n");
+  x = 0 || 0;
+  print(x, "\n");
+  x = !5;
+  print(x, "\n");
+  if (2 && 2) {
+    print("T\n");
+  } else {
+    print("F\n");
+  }
+  if (0 || 0) {
+    print("T\n");
+  } else {
+    print("F\n");
+  }
+  int i;
+  i = 0;
+  while (i < 2 && 1) {
+    i = i + 1;
+  }
+  print(i, "\n");
+}

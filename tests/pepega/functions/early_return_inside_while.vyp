@@ -1,0 +1,22 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// Early return from inside a while loop ends the function immediately;
+// the loop limit does not have to be reached. The empty else branch
+// keeps the program inside the core if-else syntax.
+int findThree(int limit) {
+  int i;
+  i = 0;
+  while (i < limit) {
+    if (i == 3) {
+      return i;
+    } else {
+    }
+    i = i + 1;
+  }
+  return 0;
+}
+void main(void) {
+  print(findThree(10), "\n");
+  print(findThree(2), "\n");
+}

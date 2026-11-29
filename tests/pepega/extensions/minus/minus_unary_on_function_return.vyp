@@ -1,0 +1,19 @@
+// TEST-INFO required-extensions MINUS
+//
+// MINUS: unary minus and plus apply to a whole function call result (the
+// call is a higher-priority primary, so the prefix operator wraps it):
+// -f(3) is -3 and +f(3) is 3, the prefix chain nests (- -f(2) is 2), and
+// the result then combines with binary operators (-f(2) * 3 is -6). Every
+// written call prints exactly once, so the output also shows each call is
+// evaluated once per occurrence.
+int f(int v) {
+  print("f(", v, ")\n");
+  return v;
+}
+void main(void) {
+  print(-f(3), "\n");
+  print(+f(3), "\n");
+  print(- -f(2), "\n");
+  print(-f(2) * 3, "\n");
+  print(10 + -f(4), "\n");
+}

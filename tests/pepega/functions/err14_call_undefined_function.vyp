@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 14
+//
+// Calling a function that is never defined anywhere in the program.
+void main(void) {
+  print("before\n");
+  missing();
+}

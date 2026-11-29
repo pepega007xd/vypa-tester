@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 14
+//
+// Assigning to and reading an identifier that was never defined.
+void main(void) {
+  x = 5;
+  print(x, "\n");
+}

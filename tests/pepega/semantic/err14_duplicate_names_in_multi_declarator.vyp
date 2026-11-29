@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 14
+//
+// One definition statement may declare several variables, but two names
+// inside it still collide within the same block.
+void main(void) {
+  int a, a;
+}

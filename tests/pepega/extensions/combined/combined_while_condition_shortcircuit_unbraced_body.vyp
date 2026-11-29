@@ -1,0 +1,29 @@
+// TEST-INFO required-extensions IFONLY,MINUS,SHORTEVAL
+//
+// Combined IFONLY + MINUS + SHORTEVAL: a while loop with a short-circuited
+// && condition (the f(b.n) call stops being made as soon as the field
+// reaches zero, so the loop condition shows short evaluation in a cycle)
+// and an unbraced method call as the while body; a unary minus/plus
+// expression then feeds an unbraced if body.
+class Box : Object {
+  int n;
+  void dec(void) {
+    this.n = this.n - 1;
+  }
+}
+int f(int v) {
+  print("f(", v, ")\n");
+  return v;
+}
+void main(void) {
+  Box b;
+  int r;
+  b = new Box;
+  b.n = 2;
+  while (b.n > 0 && f(b.n)) b.dec();
+  print(b.n, "\n");
+  r = -3;
+  if (r < 0) r = +r - -1;
+  print("r=", r, "\n");
+  print("end\n");
+}

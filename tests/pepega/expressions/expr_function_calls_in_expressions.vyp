@@ -1,0 +1,17 @@
+//
+// User function calls are expressions (priority 9): the returned value
+// is an operand of arithmetic operators, calls can be nested and used as
+// arguments of other calls. Definitions may follow their call sites.
+// Expected output: 7, 7, 15, 10.
+void main(void) {
+  print(tw(3) + 1, "\n");
+  print(tw(tw(2)) - 1, "\n");
+  print(add(1 + 2, 3 * 4), "\n");
+  print(add(add(1, 2), add(3, 4)), "\n");
+}
+int tw(int x) {
+  return x * 2;
+}
+int add(int a, int b) {
+  return a + b;
+}

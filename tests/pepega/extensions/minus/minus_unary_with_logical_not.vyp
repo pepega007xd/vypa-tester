@@ -1,0 +1,15 @@
+// TEST-INFO required-extensions MINUS
+//
+// MINUS: unary minus shares priority 8 with prefix !, so the two nest:
+// !-3 is 0 (a negative int is a truthy operand), -!0 is -1, -!7 is 0, and
+// !-0 is 1 (unary minus of zero is zero, still falsy).
+void main(void) {
+  int a;
+  a = 3;
+  print(!-3, "\n");
+  print(-!0, "\n");
+  print(-!7, "\n");
+  print(!-0, "\n");
+  print(!-a, "\n");
+  print(-!a, "\n");
+}

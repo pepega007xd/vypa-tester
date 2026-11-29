@@ -1,0 +1,25 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// Shadowing may nest: each embedded block redefines x (even with a
+// different primitive type), and every scope sees its own x again once
+// the inner blocks end.
+void main(void) {
+  int x;
+  x = 1;
+  if (x == 1) {
+    string x;
+    x = "two";
+    if (x == "two") {
+      int x;
+      x = 3;
+      print(x, "\n");
+    } else {
+      print("unreachable\n");
+    }
+    print(x, "\n");
+  } else {
+    print("unreachable\n");
+  }
+  print(x, "\n");
+}

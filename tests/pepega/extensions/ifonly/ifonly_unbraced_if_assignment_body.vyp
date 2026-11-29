@@ -1,0 +1,12 @@
+// TEST-INFO required-extensions IFONLY
+//
+// IFONLY: a single assignment statement may replace the if body block.
+// A false condition must skip exactly the one body statement.
+void main(void) {
+  int x;
+  x = 0;
+  if (x == 0) x = 5;
+  print(x, "\n");
+  if (x > 10) x = 99;
+  print(x, "\n");
+}

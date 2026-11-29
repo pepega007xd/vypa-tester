@@ -1,0 +1,21 @@
+// TEST-INFO required-extensions SHORTEVAL
+//
+// SHORTEVAL: a division hidden behind a skipped right operand never runs,
+// so no division-by-zero (interpreter exit 27) occurs; when the left
+// operand requires the right one, the guarded division is computed.
+void main(void) {
+  int d;
+  int r;
+  d = 0;
+  r = d != 0 && 100 / d > 0;
+  print("r=", r, "\n");
+  d = 5;
+  r = d != 0 && 100 / d > 0;
+  print("r=", r, "\n");
+  d = 0;
+  r = d == 0 || 100 / d > 0;
+  print("r=", r, "\n");
+  d = 2;
+  r = d == 0 || 100 / d > 0;
+  print("r=", r, "\n");
+}

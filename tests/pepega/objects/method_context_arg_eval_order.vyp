@@ -1,0 +1,16 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// Method invocation evaluation order (section 4.6): the context object
+// expression is evaluated first, then the real parameters from left to
+// right. The traced functions only print, so no short-circuit extension
+// behaviour is involved.
+class Echo : Object {
+  int pair(int a, int b) { return a * 10 + b; }
+  int one(int x) { return x; }
+}
+Echo tracedFactory(void) { print("context\n"); Echo e; e = new Echo; return e; }
+int tracedArg(int v) { print("arg ", v, "\n"); return v; }
+void main(void) {
+  print(tracedFactory().pair(tracedArg(1), tracedArg(2)), "\n");
+  print(tracedFactory().one(tracedArg(9)), "\n");
+}

@@ -1,0 +1,11 @@
+//
+// Non-ASCII characters written as \xhhhhhh escape sequences compare by
+// their codepoint value: U+00E9 (233) > 'z' (122), "\x000041" is 'A',
+// U+1F600 (128512) > U+00E9. Expected output: 1, 1, 1, 1, 1.
+void main(void) {
+  print("\x0000e9" > "z", "\n");
+  print("\x000041" == "A", "\n");
+  print("a\x0000e9" > "az", "\n");
+  print("\x01f600" > "\x0000e9", "\n");
+  print("\x0000e9" != "\x0000e8", "\n");
+}

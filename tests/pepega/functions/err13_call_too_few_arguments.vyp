@@ -1,0 +1,10 @@
+// TEST-INFO compiler-return-code 13
+//
+// Call-signature incompatibility: add expects two int parameters but the
+// call supplies only one real argument.
+int add(int a, int b) {
+  return a + b;
+}
+void main(void) {
+  print(add(1), "\n");
+}

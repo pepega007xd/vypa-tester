@@ -1,0 +1,10 @@
+// TEST-INFO compiler-return-code 13
+//
+// void is not a primitive type; using the call of a void function as a
+// print argument is a type incompatibility.
+void f(void) {
+  return;
+}
+void main(void) {
+  print(f());
+}

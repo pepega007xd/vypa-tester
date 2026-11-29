@@ -1,0 +1,17 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// Multiple parameters of different primitive types are matched by
+// position; a parameter may be reassigned inside the body.
+void show(int n, string s) {
+  print(s, "=", n, "\n");
+}
+int shrink(int n) {
+  n = n - 1;
+  return n * 10;
+}
+void main(void) {
+  show(7, "seven");
+  show(1 + 2, "sum");
+  print(shrink(5), "\n");
+}

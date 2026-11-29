@@ -1,0 +1,9 @@
+// TEST-INFO compiler-return-code 14
+// An instance variable must not be defined with the same name as a method of
+// the same class; members share one namespace in a class.
+class Bad : Object {
+  void m(void) { print("m\n"); }
+  int m;
+}
+void main(void) {
+}

@@ -1,0 +1,20 @@
+// TEST-INFO required-extensions IFONLY
+//
+// IFONLY: a single method call statement may replace the while body block.
+// The object field mutates on every iteration and each iteration prints
+// its value, so the output shows the loop actually repeated.
+class Box : Object {
+  int n;
+  void dec(void) {
+    this.n = this.n - 1;
+    print(this.n, " ");
+  }
+}
+void main(void) {
+  Box b;
+  b = new Box;
+  b.n = 3;
+  while (b.n > 0) b.dec();
+  print("\n");
+  print(b.n, "\n");
+}

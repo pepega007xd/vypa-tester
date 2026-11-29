@@ -1,0 +1,6 @@
+// TEST-INFO compiler-return-code 12
+// nothing may follow the last top-level definition
+void main(void) {
+  print("x\n");
+}
+}

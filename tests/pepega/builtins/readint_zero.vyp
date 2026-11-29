@@ -1,0 +1,9 @@
+//
+// readInt returns the integer value 0 for an input line containing
+// "0"; the result is a normal int usable in arithmetic.
+// stdin: "0" -> output "0 5".
+void main(void) {
+  int z;
+  z = readInt();
+  print(z, " ", z + 5, "\n");
+}

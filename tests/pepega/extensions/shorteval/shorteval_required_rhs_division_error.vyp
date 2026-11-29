@@ -1,0 +1,13 @@
+// TEST-INFO required-extensions SHORTEVAL
+// TEST-INFO interpreter-return-code 27
+//
+// SHORTEVAL: when the left operand of && is true the right operand must
+// run, and the guarded division by zero then aborts the interpretation
+// with runtime error 27 (compilation itself must succeed).
+void main(void) {
+  int d;
+  int r;
+  d = 0;
+  r = 1 && 100 / d;
+  print("r=", r, "\n");
+}

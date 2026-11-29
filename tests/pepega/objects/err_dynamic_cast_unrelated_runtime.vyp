@@ -1,0 +1,18 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 28
+// Casting an Object reference that really holds a P instance to the unrelated
+// class Q passes the static relation check (Q is a subclass of Object) but
+// fails the run-time type check with runtime error 28.
+class P : Object {
+  int p;
+}
+class Q : Object {
+  int q;
+}
+void main(void) {
+  Object o; o = new P;
+  Q qq;
+  print("before\n");
+  qq = (Q)o;
+  print("never\n");
+}

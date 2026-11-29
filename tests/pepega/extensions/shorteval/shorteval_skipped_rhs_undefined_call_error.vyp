@@ -1,0 +1,11 @@
+// TEST-INFO required-extensions SHORTEVAL
+// TEST-INFO compiler-return-code 14
+//
+// SHORTEVAL: skipped operands are still resolved at compile time. The right
+// operand of && would never run (the left operand is 0), but the call to an
+// undefined function inside it is a missing definition detected during
+// compilation (semantic error 14), not something short evaluation can hide.
+void main(void) {
+  int r;
+  r = 0 && undefined_function(1);
+}

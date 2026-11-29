@@ -1,0 +1,19 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// A parameter lives in the function's outer scope, so an embedded block
+// may shadow it: inside the block the name denotes the local, after the
+// block the parameter is visible again with its passed-in value.
+int keepOuter(int n) {
+  if (n > 0) {
+    int n;
+    n = 100;
+    print("inner: ", n, "\n");
+  } else {
+  }
+  return n;
+}
+void main(void) {
+  print(keepOuter(7), "\n");
+  print(keepOuter(0), "\n");
+}

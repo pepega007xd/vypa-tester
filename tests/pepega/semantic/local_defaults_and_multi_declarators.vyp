@@ -1,0 +1,13 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// Local variables default to 0 (int) and the empty string (string);
+// several variables of one type may be defined in a single statement.
+void main(void) {
+  int a, b;
+  string s;
+  print(a, "|", b, "|", s, "|\n");
+  a = 3;
+  b = a + 4;
+  print(a, b, "\n");
+}

@@ -1,0 +1,11 @@
+//
+// readInt and readString can be interleaved; every call consumes exactly
+// the next input line and spaces inside a line are preserved.
+void main(void) {
+  int a, b;
+  string s;
+  a = readInt();
+  s = readString();
+  b = readInt();
+  print(a, "|", s, "|", b, "\n");
+}

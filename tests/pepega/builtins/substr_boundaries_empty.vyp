@@ -1,0 +1,12 @@
+//
+// Boundary cases: i = length(s) is an allowed index and yields the empty
+// string (also when n exceeds the zero remaining characters); n = 0
+// yields the empty string; an empty source string yields the empty
+// string. No run-time error is raised.
+void main(void) {
+  print("[", subStr("hello", 5, 0), "]\n");
+  print("[", subStr("hello", 5, 3), "]\n");
+  print("[", subStr("hello", 0, 0), "]\n");
+  print("[", subStr("", 0, 0), "]\n");
+  print("[", subStr("", 0, 5), "]\n");
+}

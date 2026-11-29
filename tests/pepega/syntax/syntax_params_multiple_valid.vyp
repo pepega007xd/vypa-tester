@@ -1,0 +1,12 @@
+// TEST-INFO compiler-return-code 0
+// parameter lists with several data_type id items and matching argument lists
+int add(int a, int b) {
+  return a + b;
+}
+string join(string a, string b, string c) {
+  return a + b + c;
+}
+void main(void) {
+  print(add(2, 3), "\n");
+  print(join("x", "y", "z"), "\n");
+}

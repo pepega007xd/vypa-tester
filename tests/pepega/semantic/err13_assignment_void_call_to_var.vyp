@@ -1,0 +1,11 @@
+// TEST-INFO compiler-return-code 13
+//
+// A void function call has no value, so its result cannot be assigned
+// to an int variable.
+void v(void) {
+  print("v\n");
+}
+void main(void) {
+  int i;
+  i = v();
+}

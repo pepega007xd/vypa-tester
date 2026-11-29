@@ -1,0 +1,15 @@
+//
+// print emits exactly the rendered values: no implicit separators or
+// newlines between consecutive calls, empty string arguments contribute
+// nothing, ints are printed as signed decimal numbers and whole
+// expressions are allowed as arguments.
+// Expected output lines: xy1, xy, "-5 -128 14 -4".
+void main(void) {
+  print("x");
+  print("y");
+  print(1);
+  print("\n");
+  print("", "x", "", "y", "");
+  print("\n");
+  print(0 - 5, " ", 0 - 128, " ", 2 + 3 * 4, " ", (0 - 8) / 2, "\n");
+}

@@ -1,0 +1,11 @@
+// TEST-INFO compiler-return-code 14
+// The valid scope of an instance variable starts at its definition inside the
+// class (section 4.5), so a method defined textually before the field cannot
+// use this.later; the access is an unresolved-name error even though the
+// class is complete as a whole.
+class ScopeOrder : Object {
+  int early(void) { return this.later; }
+  int later;
+}
+void main(void) {
+}

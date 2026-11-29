@@ -1,0 +1,8 @@
+//
+// Real parameters of a function call are evaluated from left to right
+// (Section 4.6); with the embedded read functions the order is
+// observable from which input line each call consumes: readInt()
+// consumes "7" and readString() consumes "hi".
+void main(void) {
+  print(readInt(), "-", readString(), "\n");
+}

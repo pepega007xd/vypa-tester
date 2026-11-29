@@ -1,0 +1,23 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// Mutual recursion: isEven and isOdd call each other, so each call site
+// precedes one of the definitions. The empty else branches keep the
+// program inside the core if-else syntax.
+int isEven(int n) {
+  if (n == 0) {
+    return 1;
+  } else {
+  }
+  return isOdd(n - 1);
+}
+int isOdd(int n) {
+  if (n == 0) {
+    return 0;
+  } else {
+  }
+  return isEven(n - 1);
+}
+void main(void) {
+  print(isEven(4), isOdd(4), isEven(5), isOdd(5), "\n");
+}

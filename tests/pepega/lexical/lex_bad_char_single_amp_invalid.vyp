@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 11
+// single & is not a lexeme; only the two-character && operator exists
+void main(void) {
+  int x;
+  x = 1 && 1;
+  x = 2 & 2;
+}

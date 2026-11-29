@@ -1,0 +1,16 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// Default return values: functions that end without executing any return
+// statement yield 0 for int and the empty string for string.
+int noReturnInt(void) {
+  int unused;
+  unused = 9;
+}
+string noReturnString(void) {
+  int unused;
+  unused = 1;
+}
+void main(void) {
+  print(noReturnInt(), "|", noReturnString(), "|\n");
+}

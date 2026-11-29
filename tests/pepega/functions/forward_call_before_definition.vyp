@@ -1,0 +1,19 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// Calls before definition: main calls later() defined below it, and
+// later() calls earlier() defined above main. No forward declarations
+// are needed in VYPlanguage.
+void main(void) {
+  print("start\n");
+  later();
+  earlier();
+  print("end\n");
+}
+void earlier(void) {
+  print("earlier ran\n");
+}
+void later(void) {
+  print("later ran\n");
+  earlier();
+}

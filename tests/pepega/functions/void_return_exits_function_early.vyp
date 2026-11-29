@@ -1,0 +1,18 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// A void function may exit early with a bare return; the statements
+// after it in the body are skipped, but the caller continues normally.
+void maybePrint(int n) {
+  if (n > 0) {
+    print("positive ", n, "\n");
+    return;
+  } else {
+    print("non-positive\n");
+  }
+  print("after the if\n");
+}
+void main(void) {
+  maybePrint(2);
+  maybePrint(0);
+}

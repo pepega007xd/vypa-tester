@@ -1,0 +1,8 @@
+// TEST-INFO compiler-return-code 14
+//
+// Multiple definitions of the same variable in one block are forbidden,
+// even with the same type.
+void main(void) {
+  int a;
+  int a;
+}

@@ -1,0 +1,11 @@
+// TEST-INFO compiler-return-code 13
+//
+// Only int values and objects are valid conditions; a string condition
+// is a type incompatibility. The empty else branch keeps the statement
+// inside the core if-else syntax so the error stays semantic.
+void main(void) {
+  if ("text") {
+    print("taken\n");
+  } else {
+  }
+}

@@ -1,0 +1,15 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// Primitive pass-by-value: reassigning an int parameter inside the
+// callee must not change the caller's variable.
+void bump(int n) {
+  n = n + 1;
+  print("inside: ", n, "\n");
+}
+void main(void) {
+  int x;
+  x = 10;
+  bump(x);
+  print("outside: ", x, "\n");
+}

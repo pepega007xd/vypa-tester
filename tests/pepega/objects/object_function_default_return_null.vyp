@@ -1,0 +1,22 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// A function or method with an object return type that ends without a return
+// statement yields the default return value, the zero chunk id (a null
+// object), while a normal return yields the object.
+class Node : Object {
+  int v;
+}
+class Factory : Object {
+  Node makeNullMethod(void) { int x; x = 1; }
+}
+Node makeNullFunction(void) { int x; x = 1; }
+Node makeNode(void) { Node n; n = new Node; return n; }
+void main(void) {
+  Node a; a = makeNullFunction();
+  if (a) { print("bad\n"); } else { print("function-null-default\n"); }
+  Node b; b = makeNode();
+  if (b) { print("node-ok\n"); } else { print("bad2\n"); }
+  Factory fct; fct = new Factory;
+  Node c; c = fct.makeNullMethod();
+  if (c) { print("bad3\n"); } else { print("method-null-default\n"); }
+}

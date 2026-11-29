@@ -1,0 +1,21 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// Default initialization: int fields and locals are 0, string fields and
+// locals are "", object fields and locals hold the zero reference.
+class Holder : Object {
+  int count;
+  string label;
+  Object extra;
+}
+void main(void) {
+  Holder h; h = new Holder;
+  print(h.count, "\n");
+  print("[", h.label, "]\n");
+  if (h.extra) { print("field-object-true\n"); } else { print("field-object-null\n"); }
+  int li;
+  string ls;
+  Object lo;
+  print(li, "\n");
+  print("[", ls, "]\n");
+  if (lo) { print("local-object-true\n"); } else { print("local-object-null\n"); }
+}

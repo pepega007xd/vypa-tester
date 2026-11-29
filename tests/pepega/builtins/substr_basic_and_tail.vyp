@@ -1,0 +1,14 @@
+//
+// subStr(s, i, n) returns n characters of s starting at the zero-based
+// index i; if n is greater than the remaining length length(s)-i, all
+// remaining characters from i are returned.
+// Expected output: [ell] [he] [lo] [hello] [llo] [o] [o].
+void main(void) {
+  print("[", subStr("hello", 1, 3), "]\n");
+  print("[", subStr("hello", 0, 2), "]\n");
+  print("[", subStr("hello", 3, 2), "]\n");
+  print("[", subStr("hello", 0, 5), "]\n");
+  print("[", subStr("hello", 2, 99), "]\n");
+  print("[", subStr("hello", 4, 1), "]\n");
+  print("[", subStr("hello", 4, 10), "]\n");
+}

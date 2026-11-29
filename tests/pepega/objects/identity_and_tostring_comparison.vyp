@@ -1,0 +1,29 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// Identity of objects through the == and != operators: aliases are the same
+// object, separate allocations differ, two zero references compare equal and
+// Object.toString (the chunk id) is only used for derived comparisons.
+void main(void) {
+  Object a; Object b;
+  string t1; string t2;
+  Object n1; Object n2;
+  a = new Object;
+  b = a;
+  print(a == b, "\n");
+  print(a != b, "\n");
+  t1 = a.toString();
+  t2 = b.toString();
+  print(t1 == t2, "\n");
+  b = new Object;
+  print(a == b, "\n");
+  print(a != b, "\n");
+  t1 = a.toString();
+  t2 = b.toString();
+  print(t1 != t2, "\n");
+  print(n1 == n2, "\n");
+  print(n1 != n2, "\n");
+  print(n1 == a, "\n");
+  print(n1 != a, "\n");
+  a = n1;
+  print(a == n1, "\n");
+}

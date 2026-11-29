@@ -1,0 +1,11 @@
+// TEST-INFO compiler-return-code 0
+// identifiers: letters, digits, underscores, leading underscore, mixed case
+void main(void) {
+  int _count9, a_b, XyZ999;
+  string _s;
+  _count9 = 5;
+  a_b = _count9 * 2;
+  XyZ999 = a_b + 1;
+  _s = "ok";
+  print(XyZ999, "\n", _s, "\n");
+}

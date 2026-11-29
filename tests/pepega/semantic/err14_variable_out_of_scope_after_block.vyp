@@ -1,0 +1,13 @@
+// TEST-INFO compiler-return-code 14
+//
+// The scope of a local ends with its block: using inner after the block
+// is a missing-definition error. The block is an if/else body, since a
+// standalone bare block is not among the statement forms of Section 4.6.
+void main(void) {
+  if (1) {
+    int inner;
+    inner = 1;
+  } else {
+  }
+  print(inner, "\n");
+}

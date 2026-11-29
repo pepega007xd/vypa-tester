@@ -1,0 +1,12 @@
+// TEST-INFO compiler-return-code 13
+// Overriding requires the same type signature; keeping the parameter list but
+// changing only the return type is an incompatibility of types in the method
+// type signature, reported as a type error (13).
+class BaseA : Object {
+  int f(void) { return 1; }
+}
+class DerivedB : BaseA {
+  string f(void) { return "x"; }
+}
+void main(void) {
+}

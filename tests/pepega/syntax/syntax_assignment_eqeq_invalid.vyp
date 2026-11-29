@@ -1,0 +1,6 @@
+// TEST-INFO compiler-return-code 12
+// == is a single comparison token; the assignment statement requires one =
+void main(void) {
+  int x;
+  x == 1;
+}

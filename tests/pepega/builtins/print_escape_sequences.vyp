@@ -1,0 +1,7 @@
+//
+// Escape sequences inside string literals are decoded before printing:
+// \t is one tab, \" one quote, \\ one backslash and \n the end-of-line.
+// Expected output bytes: tab:[TAB] LF quote:["] backslash:[\] LF end LF.
+void main(void) {
+  print("tab:[\t]\nquote:[\"] backslash:[\\]\nend\n");
+}

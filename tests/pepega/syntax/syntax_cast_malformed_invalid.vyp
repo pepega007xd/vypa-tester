@@ -1,0 +1,8 @@
+// TEST-INFO compiler-return-code 12
+// cast parentheses must enclose a data type and close before the operand
+void main(void) {
+  int x;
+  string s;
+  x = 5;
+  s = (string;
+}

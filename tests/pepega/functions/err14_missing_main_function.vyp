@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 14
+//
+// The mandatory main function is missing entirely (only an unused
+// helper is defined), which is a semantic error.
+void helper(void) {
+  print("no main here\n");
+}

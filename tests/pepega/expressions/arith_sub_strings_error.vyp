@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 13
+//
+// Operator - is defined for two int operands only; subtracting strings
+// is a type incompatibility.
+void main(void) {
+  print("a" - "b");
+}

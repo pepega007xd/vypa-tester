@@ -1,0 +1,20 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// A non-void function call is a valid int-valued condition; both
+// comparison outcomes are exercised.
+int isBig(int n) {
+  return n > 5;
+}
+void main(void) {
+  if (isBig(10)) {
+    print("big\n");
+  } else {
+    print("small\n");
+  }
+  if (isBig(2)) {
+    print("big\n");
+  } else {
+    print("small\n");
+  }
+}

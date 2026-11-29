@@ -1,0 +1,9 @@
+// TEST-INFO compiler-return-code 13
+//
+// Operator || needs int (or object) operands on both sides; a string on
+// the left is a type incompatibility. Together with
+// logic_and_mixed_error (string on the right of &&) this covers both
+// logical operators with a misplaced string operand.
+void main(void) {
+  print("a" || 1);
+}

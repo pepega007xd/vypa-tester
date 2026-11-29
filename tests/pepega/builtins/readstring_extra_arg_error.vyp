@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 13
+//
+// readString takes no parameters; passing an argument does not match the
+// embedded signature.
+void main(void) {
+  print(readString("x"));
+}

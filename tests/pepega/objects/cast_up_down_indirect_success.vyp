@@ -1,0 +1,30 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// Dynamic casts that succeed: downcast to the real class, cast to an
+// intermediate ancestor level, cast through the Object root and an explicit
+// up cast. Casts never change the run-time class or the object identity.
+class BaseA : Object {
+  int padA;
+}
+class MidB : BaseA {
+  int padB;
+}
+class LeafC : MidB {
+  int padC;
+}
+void main(void) {
+  LeafC lf; lf = new LeafC;
+  BaseA bb; bb = lf;
+  LeafC lf2; lf2 = (LeafC)bb;
+  print(lf2 == lf, "\n");
+  MidB md; md = (MidB)bb;
+  MidB md2; md2 = lf;
+  print(md == md2, "\n");
+  Object ro; ro = lf;
+  LeafC lf3; lf3 = (LeafC)ro;
+  print(lf3 == lf, "\n");
+  print(lf3.getClass(), "\n");
+  print(md.getClass(), "\n");
+  BaseA up; up = (BaseA)lf;
+  print(up.getClass(), "\n");
+}

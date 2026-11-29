@@ -1,0 +1,8 @@
+// TEST-INFO compiler-return-code 12
+// new must be followed by a class name
+class C : Object {
+}
+void main(void) {
+  C c;
+  c = new;
+}

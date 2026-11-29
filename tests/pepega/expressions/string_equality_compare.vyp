@@ -1,0 +1,12 @@
+//
+// Equality operators compare the whole string contents; the operands may
+// be arbitrary string expressions. Expected output: 1, 0, 1, 0, 1, 1, 1.
+void main(void) {
+  print("abc" == "abc", "\n");
+  print("abc" == "abd", "\n");
+  print("abc" != "abd", "\n");
+  print("abc" != "abc", "\n");
+  print("" == "", "\n");
+  print("a" != "", "\n");
+  print("ab" == "a" + "b", "\n");
+}

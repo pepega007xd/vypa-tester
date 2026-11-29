@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 13
+// The context object of a method invocation must be an object; an int
+// receiver is a type incompatibility.
+void main(void) {
+  int x; x = 3;
+  x.foo();
+}

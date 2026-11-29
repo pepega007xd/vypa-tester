@@ -1,0 +1,14 @@
+//
+// The explicit cast (string)expr converts an int to its decimal string
+// representation (negative numbers keep the minus sign). The cast binds
+// tighter than +, so (string)1 + (string)2 concatenates "1" and "2".
+// Expected output: 42, 0, -15, n=5, 12, v=3, 2.
+void main(void) {
+  print((string)42, "\n");
+  print((string)0, "\n");
+  print((string)(0 - 15), "\n");
+  print("n=" + (string)5, "\n");
+  print((string)1 + (string)2, "\n");
+  print("v=" + (string)(1 + 2), "\n");
+  print((string)(10 / 4), "\n");
+}

@@ -1,0 +1,5 @@
+// TEST-INFO compiler-return-code 0
+// minimal program: one main function with a void parameter list and a bare return
+void main(void) {
+  return;
+}

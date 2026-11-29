@@ -1,0 +1,24 @@
+//
+// Classic subStr walk over a string: count the occurrences of "a" in
+// "banana" by inspecting one-character substrings until the empty string
+// signals the end of the string (the final index is length(s) = 6).
+// Expected output: 3, 6.
+void main(void) {
+  string s, c;
+  int i, cnt;
+  s = "banana";
+  i = 0;
+  cnt = 0;
+  c = subStr(s, i, 1);
+  while (c != "") {
+    if (c == "a") {
+      cnt = cnt + 1;
+    } else {
+      // Base language: else is part of the if statement, the branch is empty.
+    }
+    i = i + 1;
+    c = subStr(s, i, 1);
+  }
+  print(cnt, "\n");
+  print(i, "\n");
+}

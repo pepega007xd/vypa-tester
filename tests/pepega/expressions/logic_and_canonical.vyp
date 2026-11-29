@@ -1,0 +1,11 @@
+//
+// Logical AND accepts int operands; 0 is false, any other (also negative)
+// value is true, and the result is the canonical 0 or 1.
+// Expected output: 1, 1, 0, 0, 1.
+void main(void) {
+  print(1 && 1, "\n");
+  print(2 && 3, "\n");
+  print(0 && 5, "\n");
+  print(5 && 0, "\n");
+  print((0 - 4) && 2, "\n");
+}

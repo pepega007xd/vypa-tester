@@ -1,0 +1,23 @@
+//
+// Primitive variables are default-initialized (int to 0, string to "")
+// and assignment copies the value, so later changes of the source
+// variable do not affect the target variable.
+// Expected output: 0, [], abc, 7, xyz.
+void main(void) {
+  int i;
+  string s;
+  print(i, "\n");
+  print("[", s, "]", "\n");
+  string a, b;
+  int c, d;
+  a = "abc";
+  b = a;
+  a = "xyz";
+  print(b, "\n");
+  c = 7;
+  d = c;
+  c = 9;
+  print(d, "\n");
+  b = a;
+  print(b, "\n");
+}

@@ -1,0 +1,19 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// The scope of a local starts at its definition statement: inside the
+// inner block the outer x is still visible before "int x;" appears. The
+// inner block is an if/else body, since a standalone bare block is not
+// among the statement forms of Section 4.6.
+void main(void) {
+  int x;
+  x = 5;
+  if (1) {
+    print(x, "\n");
+    int x;
+    x = 7;
+    print(x, "\n");
+  } else {
+  }
+  print(x, "\n");
+}

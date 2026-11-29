@@ -1,0 +1,12 @@
+// TEST-INFO compiler-return-code 13
+//
+// Only int values and objects are valid while conditions; a call whose
+// result is a string makes the loop condition a type incompatibility.
+string getText(void) {
+  return "text";
+}
+void main(void) {
+  while (getText()) {
+    print("looping\n");
+  }
+}

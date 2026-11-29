@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 13
+//
+// length takes exactly one parameter; a call without arguments does not
+// match the embedded signature.
+void main(void) {
+  print(length());
+}

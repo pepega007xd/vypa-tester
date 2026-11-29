@@ -1,0 +1,12 @@
+//
+// Binary arithmetic operators are left associative (Table 1):
+// 100/5/2 groups as (100/5)/2 = 10, 10-3-2 as (10-3)-2 = 5,
+// 10-3+2 as (10-3)+2 = 9 and 2-3+10 as (2-3)+10 = 9.
+// Expected output: 10, 40, 5, 9, 9.
+void main(void) {
+  print(100 / 5 / 2, "\n");
+  print(100 / 5 * 2, "\n");
+  print(10 - 3 - 2, "\n");
+  print(10 - 3 + 2, "\n");
+  print(2 - 3 + 10, "\n");
+}

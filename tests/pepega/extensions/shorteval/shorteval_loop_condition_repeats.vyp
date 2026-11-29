@@ -1,0 +1,24 @@
+// TEST-INFO required-extensions SHORTEVAL
+//
+// SHORTEVAL: the short-circuited condition of a while is re-evaluated from
+// left to right on every iteration. In the first loop f(i) runs for
+// i = 3, 2, 1 and is skipped on the final iteration that ends the loop;
+// in the second loop the truthy left operand skips f(i) three times and
+// the last iteration requires it (f(0) is falsy and ends the loop).
+int f(int v) {
+  print("f(", v, ")\n");
+  return v;
+}
+void main(void) {
+  int i;
+  i = 3;
+  while (i > 0 && f(i)) {
+    i = i - 1;
+  }
+  print(i, "\n");
+  i = 3;
+  while (i > 0 || f(i)) {
+    i = i - 1;
+  }
+  print(i, "\n");
+}

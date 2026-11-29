@@ -1,0 +1,5 @@
+// TEST-INFO compiler-return-code 14
+// entry point must be lowercase main: Main is just an unused function, so main is missing
+void Main(void) {
+  print("never\n");
+}

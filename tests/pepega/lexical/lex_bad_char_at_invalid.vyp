@@ -1,0 +1,6 @@
+// TEST-INFO compiler-return-code 11
+// @ does not belong to any VYPlanguage lexeme
+void main(void) {
+  int x;
+  x = 1 @ 2;
+}

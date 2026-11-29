@@ -1,0 +1,8 @@
+// TEST-INFO compiler-return-code 12
+// void is not a data_type and cannot type a formal parameter
+void f(void x) {
+  print(x);
+}
+void main(void) {
+  f(1);
+}

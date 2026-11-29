@@ -1,0 +1,24 @@
+// TEST-INFO compiler-return-code 0
+// inheritance, overriding, super call, subsumption and polymorphic dispatch
+class Animal : Object {
+  void speak(void) {
+    print("...\n");
+  }
+}
+class Dog : Animal {
+  void speak(void) {
+    print("woof\n");
+  }
+  void all(void) {
+    this.speak();
+    super.speak();
+  }
+}
+void main(void) {
+  Animal a;
+  Dog d;
+  d = new Dog;
+  d.all();
+  a = d;
+  a.speak();
+}

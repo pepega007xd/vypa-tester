@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// Minimal valid program: exactly one main with the mandatory signature
+// void main(void) and an empty body; expected stdout is empty.
+void main(void) {
+}

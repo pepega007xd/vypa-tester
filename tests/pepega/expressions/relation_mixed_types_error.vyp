@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 13
+//
+// Relation operators require two operands of the same primitive type;
+// comparing a string with an int is a type incompatibility.
+void main(void) {
+  print("a" < 1);
+}

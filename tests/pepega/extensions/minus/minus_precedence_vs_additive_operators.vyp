@@ -1,0 +1,14 @@
+// TEST-INFO required-extensions MINUS
+//
+// MINUS: unary minus has priority 8, above binary + and - (priority 6), so
+// it binds only to the immediately following primary: -2+3 is (-2)+3 = 1,
+// not -(2+3) = -5. Parentheses override the binding, and a unary minus may
+// also appear as the right operand of a binary operator.
+void main(void) {
+  print(-2 + 3, "\n");
+  print(-(2 + 3), "\n");
+  print(2 + -3, "\n");
+  print(2 - -3, "\n");
+  print(10 - 2 - 3, "\n");
+  print(-(2) + 1, "\n");
+}

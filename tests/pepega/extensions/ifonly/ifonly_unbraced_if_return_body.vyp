@@ -1,0 +1,23 @@
+// TEST-INFO required-extensions IFONLY
+//
+// IFONLY: a single return statement may replace the if body block, both a
+// returning return in an int function and a bare return in a void
+// function. Negative values are built with binary subtraction because the
+// MINUS extension is not required here.
+int signum(int v) {
+  if (v == 0) return 0;
+  if (v > 0) return 1;
+  return 2;
+}
+void quit_if_flag(int flag) {
+  if (flag > 0) return;
+  print("no-quit\n");
+}
+void main(void) {
+  print(signum(0), "\n");
+  print(signum(5), "\n");
+  print(signum(0 - 5), "\n");
+  quit_if_flag(1);
+  quit_if_flag(0);
+  print("done\n");
+}

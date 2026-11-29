@@ -1,0 +1,9 @@
+// TEST-INFO compiler-return-code 0
+// integer literal boundaries: plain zero and the 64-bit signed maximum
+void main(void) {
+  int a, b, c;
+  a = 0;
+  b = 10;
+  c = 9223372036854775807;
+  print(a, "\n", b, "\n", c, "\n");
+}

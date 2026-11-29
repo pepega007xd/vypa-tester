@@ -1,0 +1,11 @@
+// TEST-INFO compiler-return-code 12
+// functions cannot be embedded
+void outer(void) {
+  void inner(void) {
+    print("inner\n");
+  }
+  inner();
+}
+void main(void) {
+  outer();
+}

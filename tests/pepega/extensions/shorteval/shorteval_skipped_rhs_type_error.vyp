@@ -1,0 +1,14 @@
+// TEST-INFO required-extensions SHORTEVAL
+// TEST-INFO compiler-return-code 13
+//
+// SHORTEVAL: short evaluation is a run-time behaviour only, so compile-time
+// checks still cover both operands. The left operand 0 would skip the right
+// one during execution, yet the string right operand of && is a type
+// incompatibility detected during compilation (semantic error 13). The
+// trailing, unused snippet documents the same for ||; only the first error
+// is guaranteed to be reported.
+void main(void) {
+  int r;
+  r = 0 && "bad";
+  r = 1 || "bad";
+}

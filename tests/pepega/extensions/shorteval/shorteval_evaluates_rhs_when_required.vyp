@@ -1,0 +1,23 @@
+// TEST-INFO required-extensions SHORTEVAL
+//
+// SHORTEVAL: when the left operand does not settle the result, the right
+// operand IS evaluated (true && ..., false || ...). The logical result is
+// canonicalized to 0/1 even for truthy non-1 operands (5 && 3 is 1, 0 || 5
+// is 1, not the operand value).
+int f(int v) {
+  print("f(", v, ")\n");
+  return v;
+}
+void main(void) {
+  int r;
+  r = f(1) && f(1);
+  print("r=", r, "\n");
+  r = f(0) || f(0);
+  print("r=", r, "\n");
+  r = 5 && 3;
+  print("r=", r, "\n");
+  r = 0 || 5;
+  print("r=", r, "\n");
+  r = 5 && 0;
+  print("r=", r, "\n");
+}

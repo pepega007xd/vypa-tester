@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 13
+//
+// + is left associative, so "v" + (string)2 + 3 first builds the string
+// "v2" and then adds the int 3 to a string operand.
+void main(void) {
+  print("v" + (string)2 + 3);
+}

@@ -1,0 +1,17 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// The while body block is executed afresh on every iteration: a local
+// defined in it starts from its default value each time, so it never
+// carries a value over from the previous iteration.
+void main(void) {
+  int i;
+  i = 0;
+  while (i < 3) {
+    int x;
+    print(x, "\n");
+    x = i * 10;
+    i = i + 1;
+  }
+  print("end\n");
+}

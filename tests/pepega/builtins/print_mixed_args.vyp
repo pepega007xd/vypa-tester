@@ -1,0 +1,10 @@
+//
+// print accepts an arbitrary number of primitive arguments of mixed
+// types, prints them one by one with no separators and adds no EOL.
+// Expected output lines: 42, hi, a=1 b=2, 1b3d5f7h9.
+void main(void) {
+  print(42, "\n");
+  print("hi", "\n");
+  print("a=", 1, " b=", 2, "\n");
+  print(1, "b", 3, "d", 5, "f", 7, "h", 9, "\n");
+}

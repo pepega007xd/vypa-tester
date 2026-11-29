@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 14
+// Only identifiers of defined classes may be used as object data types; a
+// variable definition with an unknown class name is a missing-definition
+// semantic error (unresolved name), not a type incompatibility.
+void main(void) {
+  Ghost g;
+}

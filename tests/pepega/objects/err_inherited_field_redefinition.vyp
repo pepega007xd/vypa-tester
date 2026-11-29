@@ -1,0 +1,11 @@
+// TEST-INFO compiler-return-code 14
+// Redefinition of an inherited instance variable is not allowed, even with
+// the very same type.
+class BaseA : Object {
+  int v;
+}
+class DerivedB : BaseA {
+  int v;
+}
+void main(void) {
+}

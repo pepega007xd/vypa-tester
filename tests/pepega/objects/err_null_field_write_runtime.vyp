@@ -1,0 +1,13 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 28
+// Writing a field of the zero reference dereferences an undefined chunk,
+// which is an invalid memory access at run time.
+class Thing : Object {
+  int v;
+}
+void main(void) {
+  Thing t;
+  print("before\n");
+  t.v = 1;
+  print("after\n");
+}

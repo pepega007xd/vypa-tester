@@ -1,0 +1,11 @@
+// TEST-INFO compiler-return-code 13
+// A resolved user function called with the wrong number of arguments is a
+// call-signature incompatibility, the same category as a wrong argument type.
+class Animal : Object {
+  int pad;
+}
+void show(Animal a) { print("shown\n"); }
+void main(void) {
+  Animal a; a = new Animal;
+  show(a, a);
+}

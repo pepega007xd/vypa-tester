@@ -1,0 +1,12 @@
+// TEST-INFO compiler-return-code 14
+//
+// A parameter and a top-level local of the function body share the same
+// scope, so defining a local with a parameter's name is a multiple
+// definition (only an embedded block may shadow the parameter).
+void f(int value) {
+  int value;
+  value = 1;
+}
+void main(void) {
+  f(1);
+}

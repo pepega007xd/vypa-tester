@@ -1,0 +1,9 @@
+// TEST-INFO compiler-return-code 14
+// A class cannot be its own superclass: the inheritance relation must form an
+// acyclic chain that ends at the embedded class Object. Self inheritance is a
+// definition conflict, not a type incompatibility.
+class SelfLoop : SelfLoop {
+  int v;
+}
+void main(void) {
+}

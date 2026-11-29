@@ -1,0 +1,14 @@
+//
+// Equality operators on ints; negative values are produced by binary
+// subtraction. Additive operators bind tighter than == and < (precedence
+// 6 vs 4/5), so 0 - 1 == 0 - 1 compares -1 with -1.
+// Expected output: 1, 0, 1, 1, 1, 1, 1.
+void main(void) {
+  print(5 == 5, "\n");
+  print(5 == 6, "\n");
+  print(5 != 6, "\n");
+  print((0 - 1) == (0 - 1), "\n");
+  print((0 - 1) < 0, "\n");
+  print(0 - 1 == 0 - 1, "\n");
+  print(0 - 2 < 0 - 1, "\n");
+}

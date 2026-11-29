@@ -1,0 +1,16 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// Direct recursion: factorial calls itself; computed on a literal so no
+// input is required. The empty else branch keeps the program inside the
+// core if-else syntax (else-less if is the IFONLY extension).
+int factorial(int n) {
+  if (n < 2) {
+    return 1;
+  } else {
+  }
+  return n * factorial(n - 1);
+}
+void main(void) {
+  print(factorial(5), "\n");
+}

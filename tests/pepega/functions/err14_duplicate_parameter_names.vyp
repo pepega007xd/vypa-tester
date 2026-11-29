@@ -1,0 +1,10 @@
+// TEST-INFO compiler-return-code 14
+//
+// Two formal parameters with the same name in one parameter list are a
+// multiple definition (the list syntax itself is correct).
+void f(int a, int a) {
+  print(a, "\n");
+}
+void main(void) {
+  f(1, 2);
+}

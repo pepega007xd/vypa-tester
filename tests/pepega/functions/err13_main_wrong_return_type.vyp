@@ -1,0 +1,9 @@
+// TEST-INFO compiler-return-code 13
+//
+// main declared with a wrong return type: the type signature `int main(void)`
+// is incompatible with the mandatory `void main(void)`, so this is an
+// incompatibility of types in the function type signature (13), not a
+// missing-main definition error.
+int main(void) {
+  return 0;
+}

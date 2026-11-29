@@ -1,0 +1,11 @@
+// TEST-INFO required-extensions MINUS
+// TEST-INFO compiler-return-code 12
+//
+// MINUS: a prefix unary minus with no operand at all (and one appearing
+// where a binary operator already consumed its left side) is a syntax
+// error, not a semantic one.
+void main(void) {
+  int x;
+  x = -;
+  x = 1 + -;
+}

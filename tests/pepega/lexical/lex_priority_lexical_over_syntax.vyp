@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 11
+// lexical error (@) occurs earlier in the token stream than a later syntax error; expect 11
+void main(void) {
+  int x;
+  x = 1 @ 2;
+  x = ;
+}

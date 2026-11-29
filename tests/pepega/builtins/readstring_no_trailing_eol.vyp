@@ -1,0 +1,10 @@
+//
+// Chosen convention for the fixture with EOF right after the text (no
+// final end-of-line character): readString still returns the unterminated
+// text whole, i.e. the final line without EOL is treated as a complete
+// line. The assignment only specifies reading up to EOL, so treating the
+// unterminated last line as a line is the documented interpretation this
+// test relies on.
+void main(void) {
+  print("[", readString(), "]\n");
+}

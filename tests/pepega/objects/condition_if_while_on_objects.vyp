@@ -1,0 +1,22 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// Conditions on null and non-null objects in if statements and while loops;
+// a loop over an object condition is terminated by assigning a zero
+// reference of the same static type.
+class Cell : Object {
+  int v;
+}
+void main(void) {
+  Cell c; c = new Cell;
+  if (c) { print("non-null\n"); } else { print("null\n"); }
+  Cell d;
+  if (d) { print("bad\n"); } else { print("null-ok\n"); }
+  int n; n = 0;
+  while (c) {
+    n = n + 1;
+    if (n == 3) { Cell dead; c = dead; } else { }
+  }
+  print(n, "\n");
+  while (d) { print("never\n"); }
+  print("done\n");
+}

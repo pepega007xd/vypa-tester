@@ -1,0 +1,12 @@
+// TEST-INFO compiler-return-code 12
+// classes cannot be embedded
+class A : Object {
+  class B : Object {
+    int v;
+  }
+  int w;
+}
+void main(void) {
+  A a;
+  a = new A;
+}

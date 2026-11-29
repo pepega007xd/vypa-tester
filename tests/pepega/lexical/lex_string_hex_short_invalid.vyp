@@ -1,0 +1,5 @@
+// TEST-INFO compiler-return-code 11
+// hex escape must carry exactly six hexadecimal digits
+void main(void) {
+  print("short \x41 escape\n");
+}

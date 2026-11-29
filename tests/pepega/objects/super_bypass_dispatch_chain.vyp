@@ -1,0 +1,22 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// super bypasses dynamic dispatch: super.m() invokes the ancestor
+// implementation even when the method is overridden further down the chain,
+// and inherited methods remain callable on descendants.
+class SA : Object {
+  void m(void) { print("A.m\n"); }
+  void onlyA(void) { print("A.only\n"); }
+}
+class SB : SA {
+  void m(void) { print("B.pre\n"); super.m(); print("B.post\n"); }
+}
+class SC : SB {
+  void m(void) { print("C.m\n"); super.m(); }
+}
+void main(void) {
+  SC c; c = new SC;
+  c.m();
+  SA a; a = c;
+  a.m();
+  c.onlyA();
+}

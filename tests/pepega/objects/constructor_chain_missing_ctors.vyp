@@ -1,0 +1,25 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// Missing constructors are skipped: the chain calls all available
+// constructors from the most origin ancestor towards the created class.
+class PA : Object {
+  void PA(void) { print("ctor-PA\n"); }
+}
+class PB : PA {
+  int padB;
+}
+class PC : PB {
+  void PC(void) { print("ctor-PC\n"); }
+}
+class PD : PC {
+  int padD;
+}
+class PE : Object {
+  int padE;
+}
+void main(void) {
+  PD d; d = new PD;
+  PB b; b = new PB;
+  PE e; e = new PE;
+  print("done\n");
+}

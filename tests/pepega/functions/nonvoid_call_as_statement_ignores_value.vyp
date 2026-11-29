@@ -1,0 +1,13 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// A non-void function call used as a statement: the returned value is
+// dropped, but the call (and its side effect) must still happen.
+int five(void) {
+  print("five called\n");
+  return 5;
+}
+void main(void) {
+  five();
+  print("done\n");
+}

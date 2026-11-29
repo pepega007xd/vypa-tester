@@ -1,0 +1,16 @@
+// TEST-INFO required-extensions MINUS
+//
+// MINUS: unary minus (priority 8) binds tighter than * and / (priority 7),
+// so -2*3 is (-2)*3 = -6 and -2*-3 is 6. Only divisions with an exact
+// negative result are used here (verified against vypint: -8/4 = -2,
+// 8/-4 = -2, -8/-4 = 2); rounding-dependent negative divisions are
+// deliberately avoided.
+void main(void) {
+  print(-2 * 3, "\n");
+  print(-2 * -3, "\n");
+  print(4 * -2, "\n");
+  print(-8 / 4, "\n");
+  print(8 / -4, "\n");
+  print(-8 / -4, "\n");
+  print(-2 * 3 + 4, "\n");
+}

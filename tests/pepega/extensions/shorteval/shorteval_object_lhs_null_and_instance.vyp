@@ -1,0 +1,23 @@
+// TEST-INFO required-extensions SHORTEVAL
+//
+// SHORTEVAL: an undefined object operand counts as false and a created
+// instance as true, so an object left operand decides whether the right
+// operand of && or || runs (NC x NC operands).
+class C : Object {
+  int dummy;
+}
+int f(int v) {
+  print("f(", v, ")\n");
+  return v;
+}
+void main(void) {
+  C c;
+  int r;
+  r = c && f(1);
+  print("r=", r, "\n");
+  c = new C;
+  r = c && f(1);
+  print("r=", r, "\n");
+  r = c || f(0);
+  print("r=", r, "\n");
+}

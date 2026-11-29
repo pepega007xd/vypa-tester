@@ -1,0 +1,9 @@
+// TEST-INFO compiler-return-code 12
+// the class header requires a colon between the class name and its superior
+class A Object {
+  int v;
+}
+void main(void) {
+  A a;
+  a = new A;
+}

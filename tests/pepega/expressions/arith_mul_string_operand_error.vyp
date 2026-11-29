@@ -1,0 +1,8 @@
+// TEST-INFO compiler-return-code 13
+//
+// Multiplicative operators * and / are defined for two int operands
+// only; a string operand is a type incompatibility (unlike +, there is
+// no string variant of * or /).
+void main(void) {
+  print("a" * 2);
+}

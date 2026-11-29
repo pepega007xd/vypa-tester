@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// Smoke test: main uses the embedded print function with a string literal.
+void main(void) {
+  print("Hello from VYPlanguage!\n");
+}

@@ -1,0 +1,11 @@
+// TEST-INFO compiler-return-code 12
+// Semantic-vs-syntactic priority for the "other semantic" category: the
+// earlier statement assigns to an undefined name, which is a missing-definition
+// semantic error (14), but the later local definition lacks its terminating
+// semicolon before the closing brace, which does not even parse; the syntactic
+// error (12) therefore wins over the preceding semantic error 14, mirroring
+// the priority pairs tested against type incompatibility 13.
+void main(void) {
+  undefined_name = 0;
+  int x
+}

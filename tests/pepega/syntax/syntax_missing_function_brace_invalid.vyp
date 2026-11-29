@@ -1,0 +1,7 @@
+// TEST-INFO compiler-return-code 12
+// function body must be closed by its own brace before the next definition starts
+void f(void) {
+  print("f\n");
+void main(void) {
+  f();
+}

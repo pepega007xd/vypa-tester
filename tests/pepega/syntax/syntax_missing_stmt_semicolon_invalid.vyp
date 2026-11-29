@@ -1,0 +1,6 @@
+// TEST-INFO compiler-return-code 12
+// assignment statement must be terminated by a semicolon
+void main(void) {
+  int x;
+  x = 1
+}

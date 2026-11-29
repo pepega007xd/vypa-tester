@@ -1,0 +1,8 @@
+// TEST-INFO compiler-return-code 13
+//
+// The length parameter n of subStr must be an int; a string argument is
+// a type incompatibility (the index parameter i is covered by
+// substr_arg_type_error).
+void main(void) {
+  print(subStr("abc", 0, "2"));
+}

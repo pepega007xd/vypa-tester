@@ -1,0 +1,10 @@
+// TEST-INFO compiler-return-code 13
+//
+// The explicit cast (string)expr converts int to string only. An object
+// operand cannot be cast to a primitive type: dynamic casts are defined
+// between object types only, so casting an object to string is a type
+// incompatibility (the chunk id of an object is produced by toString(),
+// not by a cast).
+void main(void) {
+  print((string)new Object);
+}

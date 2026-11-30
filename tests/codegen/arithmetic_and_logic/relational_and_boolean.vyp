@@ -1,5 +1,6 @@
 // TEST-INFO compiler-return-code 0
 // TEST-INFO interpreter-return-code 0
+// TEST-INFO incompatible-extensions SHORTEVAL
 
 int sideEffect(string label) {
     print("SIDE_EFFECT:", label, "\n");

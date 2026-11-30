@@ -1,4 +1,5 @@
 // TEST-INFO compiler-return-code 13
+// TEST-INFO required-extensions FOR
 
 void main(void) {
     while ("loop") {

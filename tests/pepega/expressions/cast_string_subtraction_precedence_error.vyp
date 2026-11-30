@@ -1,0 +1,9 @@
+// TEST-INFO compiler-return-code 13
+// Cast priority 9 is higher than binary subtraction priority 6. Therefore
+// (string)x - 5 is ((string)x) - 5: string minus int is a type error.
+// Parsing it as (string)(x - 5) would incorrectly make this program valid.
+void main(void) {
+  int x;
+  x = 7;
+  print((string)x - 5);
+}

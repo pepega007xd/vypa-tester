@@ -1,0 +1,2 @@
+// TEST-INFO compiler-return-code 14
+// EOF line comment with no final LF: tokens.pest COMMENT accepts a line comment terminated by EOI ("&(NEWLINE | EOI)", which does not consume EOI), so this comment-only source lexes cleanly and parses as zero definitions; the mandatory void main(void) is then missing => semantic 14, never lexical 11.

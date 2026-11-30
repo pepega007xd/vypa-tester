@@ -1,0 +1,20 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// White-box: code_semantics.rs checks the while condition before pushing the
+// body scope, so the condition reads the outer x (depth 0) while the body
+// declares a fresh x.1 (names.rs get_var_name); ir_generator.rs keeps the
+// condition_eval block detached from loop_body, so the header must never see
+// the shadowing variable.
+void main(void) {
+  int i;
+  int x;
+  i = 0;
+  x = 3;
+  while (i < x) {
+    int x;
+    print(x);
+    x = 99;
+    i = i + 1;
+  }
+  print("|", x, "\n");
+}

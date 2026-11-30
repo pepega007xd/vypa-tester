@@ -1,0 +1,19 @@
+// TEST-INFO required-extensions MINUS
+//
+// Frontend target: grammar.pest class_cast lookaheads, exercised with a
+// NON-class identifier. `class_cast = "(" ~ class_typ ~ ")" ~ !neg ~
+// !pos ~ &expr` refuses the cast reading whenever "-" or "+" directly
+// follows the parenthesized identifier, so with no class A declared and
+// A bound only as an int VARIABLE, all three operands are grouped
+// variables followed by binary operators: (A)-b = 7-2 = 5, (A)+b = 7+2
+// = 9, and (A)--b is binary minus whose right operand is the priority-8
+// unary minus 7-(-2) = 9. Treating (A) as a type cast (A is no class) or
+// gluing the sign into a cast operand would not produce these values.
+// No whitespace between the tokens also proves "--" is not one lexeme:
+// tokens.pest only defines single "-" tokens.
+void main(void) {
+  int A, b;
+  A = 7;
+  b = 2;
+  print((A)-b, " ", (A)+b, " ", (A)--b, "\n");
+}

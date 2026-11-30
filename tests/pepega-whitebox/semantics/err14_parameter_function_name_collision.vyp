@@ -1,0 +1,12 @@
+// TEST-INFO compiler-return-code 14
+// White-box: code_semantics.rs CodeSemanticsChecker::new inserts parameters
+// straight into the top scope, bypassing declare_var's function-name
+// collision check, so a parameter shadowing a global function is accepted;
+// the same global-name rule that local declarations enforce (14) must apply
+// to parameters too.
+void f(int f) {
+  print(f);
+}
+void main(void) {
+  f(7);
+}

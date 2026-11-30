@@ -1,0 +1,19 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// White-box (ir_generator special print lowering vs. spec section 4.6): the
+// embedded print call is split into one @print_int/@print_string helper call
+// per argument. Section 4.6 requires all real parameters of a call to be
+// evaluated before the call takes effect, so the probe() calls that are
+// arguments of the outer print must run (with their own helper output) to
+// completion before the outer print writes its first argument. (Known
+// current limitation: the per-argument lowering interleaves helper output
+// with the outer arguments as AE1|1BE2|2C; this test pins the spec
+// behavior, not the current output.)
+int probe(int x) {
+  print("E", x, "|");
+  return x;
+}
+void main(void) {
+  print("A", probe(1), "B", probe(2), "C\n");
+}

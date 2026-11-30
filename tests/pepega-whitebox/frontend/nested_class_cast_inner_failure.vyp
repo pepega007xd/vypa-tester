@@ -1,0 +1,21 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 28
+//
+// Frontend target: grammar.pest prefix nesting of a cast chain. In
+// result = (B)(A)b the inner cast (A) is applied FIRST to the completed
+// operand b (right-nested prefixes), so its run-time dynamic check is
+// what fails: b holds a plain B instance and A is a subclass of B, so
+// walking the vtable parent chain for A never matches and the
+// interpreter aborts with runtime error 28 before the outer (B) cast and
+// the final print are ever reached - the expected stdout is therefore
+// empty. An outermost-first or merged reading of the two casts would
+// fail differently (or not at all).
+class B : Object { }
+class A : B { }
+void main(void) {
+  B b;
+  B result;
+  b = new B;
+  result = (B)(A)b;
+  print("\n");
+}

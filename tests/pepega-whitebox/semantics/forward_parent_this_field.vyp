@@ -1,0 +1,22 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// White-box regression: code_semantics.rs check_field_access rejects `this.x`
+// whenever the field's absolute span starts after the method's span, so a
+// parent class declared later in the file is wrongly rejected (14); field
+// lookup is name-based (ast_helpers.rs find_field walks the hierarchy), not
+// span-based, and must stay that way.
+class Child : Parent {
+  int get(void) {
+    return this.x;
+  }
+}
+class Parent : Object {
+  int x;
+}
+void main(void) {
+  Child c;
+  c = new Child;
+  c.x = 9;
+  print(c.get());
+  print("\n");
+}

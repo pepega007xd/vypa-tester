@@ -1,0 +1,21 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// TEST-INFO required-extensions SHORTEVAL
+//
+// White-box (ir_generator SHORTEVAL under call-argument gathering): both
+// arguments of pair() are short-circuit expressions, so the structured
+// If instructions and their temporaries must be emitted while the outer
+// call collects its flat argument slots. The first argument skips f(1)
+// (left operand 0 is false) and evaluates to 0; the second argument
+// evaluates f(2) (printing [2]) and yields its truthy operand, which the
+// canonicalization normalizes to 1, so pair computes 0*10+1.
+int f(int x) {
+  print("[", x, "]");
+  return x;
+}
+int pair(int a, int b) {
+  return a * 10 + b;
+}
+void main(void) {
+  print(pair(0 && f(1), 0 || f(2)), "\n");
+}

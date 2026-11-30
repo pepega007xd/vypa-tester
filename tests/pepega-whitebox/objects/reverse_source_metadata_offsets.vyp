@@ -1,0 +1,35 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// White-box target: class_analysis.rs metadata computed over a hierarchy whose
+// source order is the REVERSE of inheritance order (Leaf:Mid declared first,
+// Root:Object last). Class sizes, field word offsets, method slots and vtable
+// parent offsets must follow the parent chain rather than declaration order:
+// a Leaf object occupies words 0..3 (r=1, m=2, l=3), all four classes share
+// the single tag slot introduced at offset 4, and every vtable stores its
+// parent's absolute index for downcast_check. Field reads stay external to the
+// class bodies and the forward parent references exercise absolute offsets.
+class Leaf : Mid {
+  int l;
+  string tag(void) { return "L"; }
+}
+class Other : Root {
+  string tag(void) { return "O"; }
+}
+class Mid : Root {
+  int m;
+}
+class Root : Object {
+  int r;
+  string tag(void) { return "R"; }
+}
+void main(void) {
+  Leaf leaf; leaf = new Leaf;
+  leaf.r = 11;
+  leaf.m = 22;
+  leaf.l = 33;
+  Root base; base = leaf;
+  print(base.r, " ", ((Mid)base).m, " ", ((Leaf)base).l, "\n");
+  print(base.tag(), " ", base.getClass(), " ", ((Leaf)base) == leaf, "\n");
+  Other other; other = new Other;
+  print(other.tag(), "\n");
+}

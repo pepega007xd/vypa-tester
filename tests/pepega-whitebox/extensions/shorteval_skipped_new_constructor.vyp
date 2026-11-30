@@ -1,0 +1,22 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// TEST-INFO required-extensions SHORTEVAL
+//
+// White-box (ir_generator SHORTEVAL: Allocation + constructor DirectCall as
+// a skipped short-circuit right-hand side): `new C` is semantically checked
+// as an object operand of && / || but lowered inside the If branch only, so
+// neither the heap allocation nor the constructor call (which would print
+// BAD) may execute when the left operand already decides the result. Both
+// statements must yield the plain short-circuit values 0 and 1.
+class C : Object {
+  void C(void) {
+    print("BAD");
+  }
+}
+void main(void) {
+  int x;
+  x = 0 && (new C);
+  print(x, "\n");
+  x = 1 || (new C);
+  print(x, "\n");
+}

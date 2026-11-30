@@ -1,0 +1,24 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// TEST-INFO required-extensions SHORTEVAL
+//
+// White-box (ir_generator SHORTEVAL lowering inside the detached While
+// condition_eval): the loop condition contains nested && and || groups, so
+// the condition_eval block holds nested If instructions together with the
+// temporaries they introduce. function_analysis must discover those slots
+// inside condition_eval, and every replay of the loop header must re-execute
+// the structured short-circuit code. On the final iteration the left
+// conjunct of both groups is false, so both right-hand sides (f(i), f(99))
+// must be skipped; the loop body then never runs with a negative i.
+int f(int x) {
+  print("f(", x, ")");
+  return x;
+}
+void main(void) {
+  int i;
+  i = 2;
+  while ((i > 0 && f(i)) || (i < 0 && f(99))) {
+    i = i - 1;
+  }
+  print("!", i, "\n");
+}

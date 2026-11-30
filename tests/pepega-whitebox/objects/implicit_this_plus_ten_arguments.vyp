@@ -1,0 +1,21 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// White-box target: codegen.rs generate_call frame layout with the implicit
+// $this parameter. A method with ten parameters addresses $this at
+// [$SP - 1] and the source arguments at [$SP - 2] .. [$SP - 11], so every
+// argument word depends on the shifted-by-one offset base. The nested id()
+// calls inside the argument list must each open and close their own frame and
+// restore $SP without disturbing the argument words already staged for the
+// outer pack() call. pack(1..10) = 1*1 + 2*2 + ... + 10*10 = 385.
+class Acc : Object {
+  int pack(int a, int b, int c, int d, int e, int f, int g, int h, int i, int j) {
+    return a + 2*b + 3*c + 4*d + 5*e + 6*f + 7*g + 8*h + 9*i + 10*j;
+  }
+}
+int id(int x) {
+  return x;
+}
+void main(void) {
+  Acc x; x = new Acc;
+  print(x.pack(id(1), id(2), id(3), id(4), id(5), id(6), id(7), id(8), id(9), id(10)), "\n");
+}

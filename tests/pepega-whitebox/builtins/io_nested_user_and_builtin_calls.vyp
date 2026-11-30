@@ -1,0 +1,17 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// White-box (builtins readInt/readString/subStr/length with a user call in
+// argument position): the first argument of the outer print is a call to the
+// user function combine(), which itself calls the embedded read functions
+// and prints its own trace while nested inside argument evaluation. The
+// combine result feeds the outer print, and the two trailing readString()
+// calls must consume the exact next input lines for subStr(..., 1, 99) and
+// length(...). The input order pins every read against its line.
+int combine(int a, int b, string tag) {
+  print("P", a, ",", b, ",", tag, "|");
+  return a * b + length(tag);
+}
+void main(void) {
+  print(combine(readInt(), readInt(), readString()), "|", subStr(readString(), 1, 99), "|", length(readString()), "\n");
+}

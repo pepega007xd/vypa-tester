@@ -1,0 +1,16 @@
+// TEST-INFO compiler-return-code 12
+//
+// Frontend target: tokens.pest `symbollic_token` alternative `"/" ~ !"*"`.
+// The negative lookahead lives in a NON-atomic rule, so pest inserts
+// implicit WHITESPACE/COMMENT skipping between the "/" literal and the
+// lookahead; in `8 / *2` the lookahead therefore inspects the "*" of "*2"
+// BEHIND the whitespace, wrongly rejects the "/" lexeme and the token
+// stream dies at "/" (lexical error 11). Lexically "/" and "*" are two
+// separate valid lexemes (the guard is only meant to stop "/" from
+// swallowing the start of a block comment directly adjacent to it), and
+// grammar.pest defines no unary "*", so the spec-correct outcome is a
+// syntax error 12 from the parser pass. Known current deviation: the
+// compiler returns 11; this oracle pins the agreed 12.
+void main(void) {
+  print(8 / *2);
+}

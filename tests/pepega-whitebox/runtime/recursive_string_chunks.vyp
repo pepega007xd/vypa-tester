@@ -1,0 +1,22 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// White-box (codegen frame slots for string locals across recursion): left,
+// middle and right are live string locals across the recursive grow(n-1)
+// call. middle must still hold the chunk id returned by the deeper frame
+// when the return expression concatenates all three, and every recursion
+// level needs its own frame slots (no slot sharing across activations).
+// The angle brackets around the base marker make each nesting level visible.
+string grow(int n) {
+  string left, middle, right;
+  if (n == 0) {
+    return "x";
+  }
+  left = "<";
+  middle = grow(n - 1);
+  right = ">";
+  return left + middle + right;
+}
+void main(void) {
+  print(grow(4), "|", grow(2), "\n");
+}

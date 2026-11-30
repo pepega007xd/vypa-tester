@@ -1,0 +1,19 @@
+// TEST-INFO required-extensions MINUS
+// TEST-INFO compiler-return-code 13
+//
+// Frontend target: grammar.pest class_cast lookaheads (`!neg ~ !pos`),
+// the class-typed counterpart of the builtin cast test with a signed
+// operand - but with INVALID types. Under the agreed cast reading,
+// c = (C)-c builds the cast AST (C)(-c): the priority-8 unary minus
+// first wraps the object variable c, the priority-9 class cast wraps
+// that, and semantic checking then rejects the unary minus on an object
+// operand with the type error 13. Known current deviation: the parser's
+// !neg lookahead refuses the cast reading, the grouped variable (C)
+// minus c is parsed instead and the undefined variable C yields 14; this
+// oracle pins the agreed 13, not the current behavior.
+class C : Object { }
+void main(void) {
+  C c;
+  c = new C;
+  c = (C)-c;
+}

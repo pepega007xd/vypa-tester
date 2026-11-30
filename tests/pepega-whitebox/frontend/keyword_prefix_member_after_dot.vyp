@@ -1,0 +1,17 @@
+// TEST-INFO compiler-return-code 0
+//
+// Frontend target: grammar.pest ident maximal munch in the member
+// position. `ident = @{ !(keyword ~ !ident_char) ~ (ASCII_ALPHA | "_") ~
+// ident_char* }` rejects a keyword only when the keyword is followed by a
+// NON-ident_char. `intx` merely starts like the keyword `int` but
+// continues with `x`, so `keyword ~ !ident_char` fails, the negative
+// lookahead passes and the whole `intx` lexes/parses as ONE identifier -
+// a perfectly valid member name after the dot (and as a field name in the
+// class body). Splitting it into keyword + remainder would be wrong.
+class A : Object { int intx; }
+void main(void) {
+  A a;
+  a = new A;
+  a.intx = 7;
+  print(a.intx, "\n");
+}

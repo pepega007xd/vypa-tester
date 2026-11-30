@@ -1,0 +1,13 @@
+// TEST-INFO compiler-return-code 0
+//
+// Frontend target: tokens.pest string_literal escape alternatives, tried
+// in order "\n" "\t" "\\" "\"" "\x"+6-hex. The source lexeme
+// "\\x000041" begins with the ESCAPED BACKSLASH alternative, so what
+// follows ("x000041") is ordinary literal text: the decoded string value
+// is backslash + x000041, i.e. 8 characters - NOT the hex escape
+// "\x000041" (six hex digits 000041) which would decode to the single
+// character "A". Both length() (8) and the printed literal
+// (backslash-x-000041) must show the 8-character text.
+void main(void) {
+  print(length("\\x000041"), " ", "\\x000041", "\n");
+}

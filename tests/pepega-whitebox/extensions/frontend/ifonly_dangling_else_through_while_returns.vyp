@@ -1,0 +1,21 @@
+// TEST-INFO required-extensions IFONLY
+//
+// Frontend target: grammar.pest `if_stmt = if_kw "(" expr ")" (block |
+// stmt) (else_kw (block | stmt))?` greedy matching. With IFONLY every
+// body may be ONE unbraced statement; here the outer if's then-body is
+// the single while statement, the while's body is the single inner if
+// statement, and the FIRST `else` binds to the NEAREST if (the inner
+// one, footnote 9) while the SECOND `else` belongs to the outer if -
+// exactly what pest's optional-else after the completed then-branch
+// produces. f(0,0) takes the outer else (30), f(1,0) never enters the
+// while and returns 40, f(1,1) fails the inner condition and returns 20
+// through the inner else, f(1,2) returns 10; any other else-pairing
+// changes these values. Only int conditions and no &&/|| are used, so
+// the test stays SHORTEVAL-independent.
+int f(int a, int b) {
+  if (a) while (b) if (b == 2) return 10; else return 20; else return 30;
+  return 40;
+}
+void main(void) {
+  print(f(0, 0), " ", f(1, 0), " ", f(1, 1), " ", f(1, 2), "\n");
+}

@@ -1,0 +1,17 @@
+// TEST-INFO compiler-return-code 14
+// White-box: two same-name methods in one class are a duplicate definition
+// (semantics.rs check_duplicate_member_names => 14, overloading is not
+// supported), but the earlier check_overridden_method_signatures pass feeds
+// the sibling to ast_helpers.rs check_signature_equivalence first and
+// reports a bogus override type error (13); the multiple-definition error
+// must win.
+class C : Object {
+  int f(void) {
+    return 1;
+  }
+  int f(int x) {
+    return x;
+  }
+}
+void main(void) {
+}

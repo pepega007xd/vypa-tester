@@ -1,0 +1,18 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// White-box (codegen argument staging / IR call arguments): the outer pack
+// call receives one argument produced by a nested call (id(id(1))), one by a
+// full user call with its own arguments (pack(1, 2, 3, 4)) and one plain
+// call, so argument values must survive the nested callees' frame setup,
+// SP save/restore and $0 register reuse while the caller stages all four
+// slots before transferring control.
+int id(int x) {
+  return x * 2;
+}
+int pack(int a, int b, int c, int d) {
+  return a * 1000 + b * 100 + c * 10 + d;
+}
+void main(void) {
+  print(pack(id(1), id(id(1)), pack(1, 2, 3, 4), id(5)), "\n");
+}

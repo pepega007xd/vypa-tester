@@ -1,0 +1,18 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 27
+//
+// White-box (ir_generator special print lowering / atomicity of argument
+// evaluation): every argument of print is evaluated before the call writes
+// anything, so boom() contributes exactly its own side effect "B|" and then
+// the division 1/0 aborts the program with runtime error 27 before any
+// outer argument (P, 7, Q, the return value, R) reaches stdout. (Known
+// current limitation: the per-argument lowering already wrote P7Q when the
+// division aborts; this test pins the spec behavior, not the partial
+// output.)
+int boom(void) {
+  print("B|");
+  return 1 / 0;
+}
+void main(void) {
+  print("P", 7, "Q", boom(), "R");
+}

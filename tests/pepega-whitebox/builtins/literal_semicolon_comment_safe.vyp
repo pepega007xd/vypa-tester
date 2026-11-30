@@ -1,0 +1,13 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// White-box (vypcode string serialization / comment syntax): a source string
+// literal holding a semicolon is serialized verbatim into VYPcode operands,
+// where a semicolon starts a line comment. The serializer must keep the
+// quoted operand intact so the emitted program stays valid and the literal
+// character is printed. (Known current limitation: the interpreter lexes
+// the raw operand as a comment and fails with VYPcode lexical/syntax error
+// 21; this test pins the spec behavior, not the current failure.)
+void main(void) {
+  print(";", "\n");
+}

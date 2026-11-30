@@ -1,0 +1,12 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// White-box (codegen ABI / frame slots): sixteen parenthesized subexpressions
+// in one expression force more than eight distinct temporaries into the
+// function frame. IR variables are not register-allocated, so every temporary
+// becomes a stack slot at [SP+3+offset]; with 16 slots the frame layout and
+// the caller-side return_address_offset (3 + number_of_vars) must stay
+// consistent for the outermost additions to still read the correct slots.
+void main(void) {
+  print((1+2)+(3+4)+(5+6)+(7+8)+(9+10)+(11+12)+(13+14)+(15+16)+(17+18)+(19+20)+(21+22)+(23+24)+(25+26)+(27+28)+(29+30)+(31+32), "\n");
+}

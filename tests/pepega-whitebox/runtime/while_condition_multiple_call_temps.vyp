@@ -1,0 +1,22 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// White-box (ir_generator detached While condition_eval / codegen loop
+// header): the whole condition expression, including the two call-result
+// temporaries and the comparison temporary, is lowered into the detached
+// condition_eval block that the loop header re-executes on every iteration.
+// Both calls must run again with the updated n on each replay, their output
+// must stay in condition order, and the temporaries must be re-writable
+// slots rather than values frozen on the first evaluation.
+int tick(int n) {
+  print(n, ",");
+  return n;
+}
+void main(void) {
+  int n;
+  n = 2;
+  while (tick(n) + tick(n - 1) > 2) {
+    n = n - 1;
+  }
+  print("|", n, "\n");
+}

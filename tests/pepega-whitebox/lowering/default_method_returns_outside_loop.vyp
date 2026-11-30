@@ -1,0 +1,22 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// White-box: ir_generator.rs generate_function appends the typed default
+// Return after the whole lowered body (outside the structured While), so
+// falling off the loop yields int 0, the empty string, and the zero chunk
+// id whose self-comparison c.o() == c.o() is true (codegen.rs Return).
+class C : Object {
+  int f(int n) {
+    while (n > 0) {
+      return 7;
+    }
+  }
+  string s(void) {
+  }
+  Object o(void) {
+  }
+}
+void main(void) {
+  C c;
+  c = new C;
+  print(c.f(0), "|", c.f(1), "|", "[", c.s(), "]", "|", c.o() == c.o(), "\n");
+}

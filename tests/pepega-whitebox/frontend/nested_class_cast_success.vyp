@@ -1,0 +1,20 @@
+// TEST-INFO compiler-return-code 0
+//
+// Frontend target: grammar.pest `prefix*` in front of the primary. The
+// Pratt parser nests a chain of cast prefixes right-associatively over
+// the completed primary+postfix expression, so (A)(B)b is
+// (A)((B)b): the INNER (B) cast wraps b first and the outer (A) cast
+// wraps that result - the spans shrink leftwards, never the other way
+// round. A : B means A is the subclass of B; b holds an A instance, so
+// both dynamic casts succeed at run time and casting never changes the
+// chunk, hence a == b prints 1. A left-nested/mis-ordered reading would
+// apply (A) to b directly first and change which checks run.
+class B : Object { }
+class A : B { }
+void main(void) {
+  B b;
+  A a;
+  b = new A;
+  a = (A)(B)b;
+  print(a == b, "\n");
+}

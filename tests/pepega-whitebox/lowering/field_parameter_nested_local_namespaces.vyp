@@ -1,0 +1,28 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// White-box: three variable namespaces must stay separate - `$this`
+// (names.rs THIS_PARAM), the depth-0 parameter `x` kept as a bare argument
+// name (codegen.rs get_var_addr resolves args below the frame), and the
+// nested depth-1 local `x.1`; field writes flow through $this offsets in
+// ir_generator.rs generate_lval while locals get their own stack slots.
+class C : Object {
+  int x;
+  int f(int x) {
+    this.x = x + 1;
+    if (1) {
+      int x;
+      x = 99;
+      this.x = this.x + x;
+    } else {
+    }
+    return this.x + x;
+  }
+}
+void main(void) {
+  C c;
+  c = new C;
+  print(c.f(3));
+  print("|");
+  print(c.x);
+  print("\n");
+}

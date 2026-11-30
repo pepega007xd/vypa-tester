@@ -1,0 +1,15 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// White-box (builtins READS / @string_concat across nested calls): three
+// readString() results are concatenated inside one expression, so the
+// helper's copy loop runs on chunks read into nested call frames; the second
+// statement mixes read chunks with literals on both sides of +, and the
+// final length(s + t) concatenates the two already-concatenated results.
+// The exact input line order pins which read consumes which line.
+void main(void) {
+  string s, t;
+  s = readString() + (readString() + readString());
+  t = (readString() + "1") + ("2" + readString());
+  print(s, "|", t, "|", length(s + t), "\n");
+}

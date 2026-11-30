@@ -1,0 +1,25 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// White-box: ir_generator.rs generate_method_call/generate_func_call burn a
+// tmp#N id even when return_value=false drops the result, leaving gaps in
+// the temp numbering that function_analysis.rs slot discovery must tolerate;
+// the kept `base` stack slot must also survive a callee frame that reuses
+// the same tmp#N names. `base` is read before the print expression so no
+// arithmetic-operand side-effect order is assumed.
+class C : Object {
+  int v;
+  int bump(int x) {
+    this.v = this.v + x;
+    return this.v;
+  }
+}
+void main(void) {
+  C c;
+  c = new C;
+  c.bump(2);
+  c.bump(3);
+  int base;
+  base = c.v;
+  print(base + c.bump(4) * 10);
+  print("\n");
+}

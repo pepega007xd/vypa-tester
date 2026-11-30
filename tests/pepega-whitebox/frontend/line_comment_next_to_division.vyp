@@ -1,0 +1,13 @@
+// TEST-INFO compiler-return-code 0
+//
+// Frontend target: tokens.pest COMMENT line alternative `"//" ~ (!NEWLINE
+// ~ ANY)* ~ &(NEWLINE | EOI)`. A line comment swallows everything up to
+// the end of its line - including the block-comment closer "*/" and the
+// otherwise lexically invalid "@" - so those bytes never reach the token
+// rules. The NEXT line's leading "/" starts a fresh division token (the
+// `"/" ~ !"*"` guard looks at the "2" of "/2", not at hidden comment
+// text), so 8/2 is a normal integer division and prints 4.
+void main(void) {
+  print(8// comment containing */ @ junk
+/2, "\n");
+}

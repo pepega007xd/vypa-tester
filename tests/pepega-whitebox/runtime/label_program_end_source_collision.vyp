@@ -1,0 +1,22 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// White-box (vypcode label serialization / names.rs PROGRAM_END_LABEL): a
+// user class named LABEL with a method named end makes the generated method
+// label "LABEL.end" (names::get_method_label) identical to the reserved
+// program-end label "LABEL.end" emitted after main. The spec-valid program
+// must compile and run successfully, i.e. the generated method label must
+// not collide with the program's exit label. (Known current limitation: the
+// interpreter sees the duplicated label definition and aborts with VYPcode
+// semantic error 22; this test intentionally pins the spec behavior, not
+// the current failure.)
+class LABEL : Object {
+  string end(void) {
+    return "ok";
+  }
+}
+void main(void) {
+  LABEL x;
+  x = new LABEL;
+  print(x.end(), "\n");
+}

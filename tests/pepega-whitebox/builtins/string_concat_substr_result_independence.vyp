@@ -1,0 +1,16 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// White-box (builtins @string_concat / subStr chunk independence): subStr
+// must return a fresh chunk, so reassigning s from a one-character substring
+// of u must not disturb t (the earlier s+s result) or u; length(t + u) also
+// pins that both chunk sizes are intact after the reassignment, i.e. the
+// concatenation helper never aliases its operands into the result.
+void main(void) {
+  string s, t, u;
+  s = "abc";
+  t = s + s;
+  u = subStr(t, 2, 99);
+  s = subStr(u, 1, 1);
+  print(s, "|", t, "|", u, "|", length(t + u), "\n");
+}

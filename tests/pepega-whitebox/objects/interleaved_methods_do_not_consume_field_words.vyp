@@ -1,0 +1,24 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// White-box target: class_analysis.rs field layout versus method slots. A
+// class body that interleaves methods between field declarations must give
+// methods zero object words: the allocation is exactly vptr + a, s, z, w (5
+// words) and every field offset equals its declaration index plus one. If any
+// method reserved a word, the offsets of z and w would shift and sum() would
+// read stale words instead of the externally written 3 and 4.
+class Mixed : Object {
+  int a;
+  int getA(void) { return this.a; }
+  string s;
+  string getS(void) { return this.s; }
+  int z, w;
+  int sum(void) { return this.a + this.z + this.w; }
+}
+void main(void) {
+  Mixed m; m = new Mixed;
+  m.a = 2;
+  m.s = "x";
+  m.z = 3;
+  m.w = 4;
+  print(m.getA(), "|", m.getS(), "|", m.sum(), "\n");
+}

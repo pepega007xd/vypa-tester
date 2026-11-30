@@ -1,0 +1,18 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// White-box target: ir_generator.rs generate_method_call super branch together
+// with codegen.rs argument placement. A super call is a direct call to the
+// parent implementation with $this prepended as argument 0, while the source
+// arguments keep their written order. Inside f(x, y) the call super.f(y, x)
+// must therefore bind the parent's first parameter from y and its second from
+// x, giving b.f(1, 2) = A.f(2, 1) = 21 rather than 12.
+class A : Object {
+  int f(int x, int y) { return x * 10 + y; }
+}
+class B : A {
+  int f(int x, int y) { return super.f(y, x); }
+}
+void main(void) {
+  B b; b = new B;
+  print(b.f(1, 2), "\n");
+}

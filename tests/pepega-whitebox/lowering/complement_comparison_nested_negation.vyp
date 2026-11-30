@@ -1,0 +1,15 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// White-box: <=, >= and != lower to the complement comparison followed by
+// NOT storing into the very same tmp#N (ir_generator.rs generate_binary_op
+// fallback arm); additional ! operators must chain through that overwritten
+// temp instead of reading a stale pre-negation value.
+class C : Object {
+}
+void main(void) {
+  C a;
+  C b;
+  a = new C;
+  b = a;
+  print(!(1 <= 0), " ", !("a" <= "a"), " ", !(a != b), " ", !(!(1 != 2)), "\n");
+}

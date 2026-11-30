@@ -1,0 +1,17 @@
+// TEST-INFO compiler-return-code 14
+// White-box: code_semantics.rs check_lval rejects an rvalue root - the
+// FieldAccess subexpr here is a FuncCall, not `this`/a variable - as "not a
+// valid L-value" (14); this must remain a semantic check because
+// ir_generator.rs generate_lval ends in unreachable!() for such roots, so a
+// regression would surface as internal error 19 instead.
+class C : Object {
+  int v;
+}
+C make(void) {
+  C c;
+  c = new C;
+  return c;
+}
+void main(void) {
+  make().v = 1;
+}

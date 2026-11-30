@@ -1,0 +1,14 @@
+// TEST-INFO compiler-return-code 13
+// White-box: semantics.rs never validates that a constructor has the exact
+// `void C(void)` signature - check_overridden_constructors only rejects
+// overriding an ancestor constructor, so a parameterized one slips through
+// and breaks the calling convention that ir_generator.rs
+// ClassInfo::generate_constructor relies on (it passes only `$this`).
+class C : Object {
+  void C(int x) {
+  }
+}
+void main(void) {
+  C c;
+  c = new C;
+}

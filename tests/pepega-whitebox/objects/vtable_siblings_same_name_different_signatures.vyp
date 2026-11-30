@@ -1,0 +1,31 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// White-box target: class_analysis.rs method slot sharing plus codegen.rs
+// dense vtable dispatch across sibling branches. Two sibling subclasses of
+// Root declare a method with the same name but different signatures, so both
+// share one slot index, while each branch also contributes its own new slot.
+// Dispatch must stay branch-local: on a Left object the shared slot must call
+// Left.shared, on a Right object Right.shared, and Right's extra slot must not
+// collide with the slot the sibling branch inserted between Root's slots and
+// Right's own slots.
+class Root : Object {
+  string root(void) { return "root"; }
+}
+class Left : Root {
+  string leftOnly(void) { return "LO"; }
+  string shared(int x) { return "L" + (string)x; }
+}
+class Right : Root {
+  string shared(string x) { return "R" + x; }
+  string rightOnly(void) { return "RO"; }
+}
+void main(void) {
+  Left l; l = new Left;
+  print(l.root(), "\n");
+  print(l.leftOnly(), "\n");
+  print(l.shared(7), "\n");
+  Right r; r = new Right;
+  print(r.root(), "\n");
+  print(r.shared("s"), "\n");
+  print(r.rightOnly(), "\n");
+}

@@ -1,0 +1,14 @@
+// TEST-INFO compiler-return-code 13
+// White-box: semantics.rs accepts a non-void constructor because no pass
+// checks that the constructor signature is exactly `void C(void)`;
+// ir_generator.rs ClassInfo::generate_constructor calls the user ctor with
+// only `$this` and drops the result, so a returned value has no consumer.
+class C : Object {
+  int C(void) {
+    return 1;
+  }
+}
+void main(void) {
+  C c;
+  c = new C;
+}

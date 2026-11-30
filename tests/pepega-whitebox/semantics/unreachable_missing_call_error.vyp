@@ -1,0 +1,12 @@
+// TEST-INFO compiler-return-code 14
+// White-box: code_semantics.rs check_block must keep checking statements
+// after an unconditional return - the unreachable `missing()` call is still
+// an undefined-function error (14); a checker that stops at `return`, or a
+// panic surfacing from ir_generator.rs on the unresolved call, would mask
+// this as 0 or 19.
+int f(void) {
+  return 1;
+  missing();
+}
+void main(void) {
+}

@@ -1,0 +1,16 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// White-box (builtins @string_concat with a nested parenthesized operand and
+// an empty literal, plus length/subStr truncation rules): the nested
+// ("cde" + "") must survive the empty right-hand copy loop, the total length
+// must be 7, subStr(s, 3, 99) must truncate to the remaining characters,
+// subStr(s, 7, 0) is the empty string at the allowed boundary index
+// i == length(s), length(subStr(s, 0, 2)) pins a real two-character slice
+// and subStr(s, length(s), 9) must truncate the overlong n to zero
+// remaining characters. Brackets make the empty results visible.
+void main(void) {
+  string s;
+  s = "ab" + ("cde" + "") + "fg";
+  print(s, "|", length(s), "|", "[", subStr(s, 3, 99), "]", "|", "[", subStr(s, 7, 0), "]", "|", length(subStr(s, 0, 2)), "|", "[", subStr(s, length(s), 9), "]", "\n");
+}

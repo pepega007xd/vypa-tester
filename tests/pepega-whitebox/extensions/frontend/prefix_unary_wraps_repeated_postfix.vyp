@@ -1,0 +1,23 @@
+// TEST-INFO required-extensions MINUS
+//
+// Frontend target: grammar.pest Pratt priorities for repeated postfix
+// chains under a prefix. The postfix loop (method calls, priority 10)
+// completes the WHOLE chain a.self().get() - self() returns this, so the
+// receiver stays the same object across the repeated postfix steps -
+// before the priority-8 prefix -/+ is applied: -a.self().get() is
+// -(a.self().get()) = -7 and +a.self().get() is 7. A prefix applied
+// between the chained calls or bound to only the first postfix step
+// would change the receiver or the sign application point.
+class A : Object {
+  A self(void) {
+    return this;
+  }
+  int get(void) {
+    return 7;
+  }
+}
+void main(void) {
+  A a;
+  a = new A;
+  print(-a.self().get(), " ", +a.self().get(), "\n");
+}

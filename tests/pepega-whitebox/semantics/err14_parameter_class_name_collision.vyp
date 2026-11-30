@@ -1,0 +1,13 @@
+// TEST-INFO compiler-return-code 14
+// White-box: parameters bypass declare_var in code_semantics.rs
+// CodeSemanticsChecker::new, so a parameter named like a class skips the
+// class-name collision check that every local declaration triggers (14);
+// the parameter must not shadow a class identifier.
+class C : Object {
+}
+void f(int C) {
+  print(C);
+}
+void main(void) {
+  f(7);
+}

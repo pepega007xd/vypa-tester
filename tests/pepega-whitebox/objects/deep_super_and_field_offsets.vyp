@@ -1,0 +1,119 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// White-box target: class_analysis.rs recursive metadata computation and
+// ir_generator.rs constructor chaining under a 21-class-deep hierarchy
+// (L0:Object .. L20:L19, written out statically as one standalone source).
+// Every class adds exactly one int field on top of its parent's size, the
+// total() slot stays stable down the whole chain, every new L20 runs the
+// constructors root-first via direct calls to each ancestor ctor method, and
+// super.total() must resolve the immediate parent implementation at every
+// depth. L20.total() must therefore sum f0..f20 = 210.
+class L0 : Object {
+  int f0;
+  void L0(void) { this.f0 = 0; }
+  int total(void) { return this.f0; }
+}
+class L1 : L0 {
+  int f1;
+  void L1(void) { this.f1 = 1; }
+  int total(void) { return super.total() + this.f1; }
+}
+class L2 : L1 {
+  int f2;
+  void L2(void) { this.f2 = 2; }
+  int total(void) { return super.total() + this.f2; }
+}
+class L3 : L2 {
+  int f3;
+  void L3(void) { this.f3 = 3; }
+  int total(void) { return super.total() + this.f3; }
+}
+class L4 : L3 {
+  int f4;
+  void L4(void) { this.f4 = 4; }
+  int total(void) { return super.total() + this.f4; }
+}
+class L5 : L4 {
+  int f5;
+  void L5(void) { this.f5 = 5; }
+  int total(void) { return super.total() + this.f5; }
+}
+class L6 : L5 {
+  int f6;
+  void L6(void) { this.f6 = 6; }
+  int total(void) { return super.total() + this.f6; }
+}
+class L7 : L6 {
+  int f7;
+  void L7(void) { this.f7 = 7; }
+  int total(void) { return super.total() + this.f7; }
+}
+class L8 : L7 {
+  int f8;
+  void L8(void) { this.f8 = 8; }
+  int total(void) { return super.total() + this.f8; }
+}
+class L9 : L8 {
+  int f9;
+  void L9(void) { this.f9 = 9; }
+  int total(void) { return super.total() + this.f9; }
+}
+class L10 : L9 {
+  int f10;
+  void L10(void) { this.f10 = 10; }
+  int total(void) { return super.total() + this.f10; }
+}
+class L11 : L10 {
+  int f11;
+  void L11(void) { this.f11 = 11; }
+  int total(void) { return super.total() + this.f11; }
+}
+class L12 : L11 {
+  int f12;
+  void L12(void) { this.f12 = 12; }
+  int total(void) { return super.total() + this.f12; }
+}
+class L13 : L12 {
+  int f13;
+  void L13(void) { this.f13 = 13; }
+  int total(void) { return super.total() + this.f13; }
+}
+class L14 : L13 {
+  int f14;
+  void L14(void) { this.f14 = 14; }
+  int total(void) { return super.total() + this.f14; }
+}
+class L15 : L14 {
+  int f15;
+  void L15(void) { this.f15 = 15; }
+  int total(void) { return super.total() + this.f15; }
+}
+class L16 : L15 {
+  int f16;
+  void L16(void) { this.f16 = 16; }
+  int total(void) { return super.total() + this.f16; }
+}
+class L17 : L16 {
+  int f17;
+  void L17(void) { this.f17 = 17; }
+  int total(void) { return super.total() + this.f17; }
+}
+class L18 : L17 {
+  int f18;
+  void L18(void) { this.f18 = 18; }
+  int total(void) { return super.total() + this.f18; }
+}
+class L19 : L18 {
+  int f19;
+  void L19(void) { this.f19 = 19; }
+  int total(void) { return super.total() + this.f19; }
+}
+class L20 : L19 {
+  int f20;
+  void L20(void) { this.f20 = 20; }
+  int total(void) { return super.total() + this.f20; }
+}
+void main(void) {
+  L20 x; x = new L20;
+  print(x.total(), "\n");
+}

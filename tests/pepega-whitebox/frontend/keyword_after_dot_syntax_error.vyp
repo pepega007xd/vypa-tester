@@ -1,0 +1,16 @@
+// TEST-INFO compiler-return-code 12
+//
+// Frontend target: grammar.pest `assign = { expr ~ "=" ~ expr }` and the
+// member-position identifier. `access = { "." ~ ident }` reuses the same
+// `ident` rule as everywhere else, and `ident = @{ !(keyword ~
+// !ident_char) ~ ... }` excludes keywords in EVERY position - including
+// after the dot (tokens.pest lexes `int` as a plain identifier lexeme;
+// it is grammar.pest's ident rule that refuses keyword-shaped names). In
+// `a.int = 1;` the postfix loop therefore stops after the variable `a`
+// (the member access `.` + ident fails on `int`), `assign` then expects
+// `=` and finds `.`, so the parser fails with a syntax error 12.
+class A : Object { }
+void main(void) {
+  A a;
+  a.int = 1;
+}

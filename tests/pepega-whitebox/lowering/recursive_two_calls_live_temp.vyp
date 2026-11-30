@@ -1,0 +1,17 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// White-box: ir_generator.rs generate_binary_op lowers the Add lhs before
+// the rhs, so the first recursive call's result temp must stay live across
+// the second call even though the callee frame reuses the very same tmp#N
+// names (codegen.rs get_var_addr gives each frame its own slots).
+int fib(int n) {
+  if (n < 2) {
+    return n;
+  } else {
+  }
+  return fib(n - 1) + fib(n - 2);
+}
+void main(void) {
+  print(fib(8));
+  print("\n");
+}

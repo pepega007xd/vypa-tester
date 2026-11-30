@@ -1,0 +1,23 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// White-box (codegen frame slots across two sibling recursive calls): the
+// locals before and after must stay live from the first rec(n-1) call to the
+// second rec(n-1) call in the same return expression, and each call needs a
+// fresh frame. A slot-allocation or SP-restore bug shows up as the second
+// call clobbering the values collected for the first one. The empty else
+// block keeps an else branch present while staying a no-op.
+int rec(int n) {
+  int before, after;
+  if (n == 0) {
+    return 7;
+  }
+  else {
+  }
+  before = n * 10;
+  after = rec(n - 1);
+  return before + after + rec(n - 1);
+}
+void main(void) {
+  print(rec(5), "|", rec(3), "\n");
+}

@@ -1,0 +1,22 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// White-box: sibling branch locals flatten to one VYPcode name (names.rs
+// get_var_name maps every depth-1 `x` to `x.1`) while keeping distinct AST
+// type Cells, so ir_generator.rs generate_print_function_call must pick
+// @print_string vs @print_int per print occurrence, not per flattened
+// variable name.
+void f(int choose) {
+  if (choose) {
+    string x;
+    x = "S";
+    print(x, "\n");
+  } else {
+    int x;
+    x = 7;
+    print(x, "\n");
+  }
+}
+void main(void) {
+  f(1);
+  f(0);
+}

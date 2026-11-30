@@ -1,0 +1,16 @@
+// TEST-INFO compiler-return-code 0
+//
+// Frontend target: tokens.pest/grammar.pest implicit COMMENT skipping.
+// COMMENT is a silent rule (_{ }), so pest skips it between the symbols
+// of every non-atomic rule - here between the `new` keyword and the class
+// identifier inside `instantiation = { new_kw ~ ident }`, and again
+// between the identifier and the postfix `.v` access. A block comment
+// glued after `new` and a line comment ending at EOL with the rest of
+// the instantiation on the NEXT line must both be fully transparent; the
+// two separate `new A` object creations each leave field v at its
+// default 0.
+class A : Object { int v; }
+void main(void) {
+  print(new/* first */A.v, " ", new// second
+A.v, "\n");
+}

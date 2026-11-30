@@ -1,0 +1,11 @@
+// TEST-INFO compiler-return-code 11
+//
+// White-box (parser.rs integer literal parsing): 9223372036854775808 does
+// not fit into a 64-bit signed integer, so the front end must diagnose the
+// out-of-range numeric literal with the controlled lexical-error exit code
+// instead of crashing. (Known current limitation: the parser unwraps the
+// i64 parse result and panics, reported as internal compiler error 19; this
+// test intentionally pins the controlled diagnostic, not the panic.)
+void main(void) {
+  print(9223372036854775808, "\n");
+}

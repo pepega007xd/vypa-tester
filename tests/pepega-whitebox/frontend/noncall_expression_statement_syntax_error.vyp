@@ -1,0 +1,13 @@
+// TEST-INFO compiler-return-code 12
+//
+// Frontend target: grammar.pest `call_stmt = { expr }` accepts ANY
+// expression in statement position - the statement kind only becomes
+// known after parsing, and code_semantics.rs then rejects a CallStmt
+// whose root expression is neither FuncCall nor MethodCall with a syntax
+// error ("not a call expression", VYPError::syntax => 12). That root-kind
+// check happens BEFORE any name resolution inside the expression, so
+// `missing() + 1;` must be rejected with 12 and must NOT surface the
+// undefined function `missing` as a semantic 14.
+void main(void) {
+  missing() + 1;
+}

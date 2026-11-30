@@ -1,0 +1,34 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// White-box target: class_analysis.rs compute_method_offsets/compute_vtables
+// dense slot sorting. Method slots are allocated once per new method name in
+// inheritance order and overrides never renumber them; each class's vtable
+// holds the parent-chain implementation of every slot, densely ordered by slot
+// index. B overrides third and first in a source order that differs from the
+// slot order and inserts the new bnew between them, so dispatch through A, B
+// and C references must still select the most-derived implementation of each
+// resolved slot (first=2, second=3, third=4, bnew=5, cnew=6).
+class A : Object {
+  string first(void) { return "A1"; }
+  string second(void) { return "A2"; }
+  string third(void) { return "A3"; }
+}
+class B : A {
+  string third(void) { return "B3"; }
+  string bnew(void) { return "BB"; }
+  string first(void) { return "B1"; }
+}
+class C : B {
+  string cnew(void) { return "CC"; }
+  string third(void) { return "C3"; }
+}
+void main(void) {
+  C c; c = new C;
+  A a; a = c;
+  B b; b = c;
+  print(a.first(), "\n");
+  print(a.second(), "\n");
+  print(a.third(), "\n");
+  print(b.bnew(), "\n");
+  print(c.cnew(), "\n");
+}

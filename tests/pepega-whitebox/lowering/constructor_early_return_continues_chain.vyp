@@ -1,0 +1,22 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// White-box: ir_generator.rs ClassInfo::generate_constructor chains the
+// ancestor ctor calls as separate DirectCalls inside the synthetic wrapper,
+// so an explicit `return;` in a ctor body (codegen.rs Return lowering) must
+// exit only that method frame and let the chain continue into B.
+class A : Object {
+  void A(void) {
+    print("A\n");
+    return;
+    print("bad-A\n");
+  }
+}
+class B : A {
+  void B(void) {
+    print("B\n");
+  }
+}
+void main(void) {
+  B b;
+  b = new B;
+}

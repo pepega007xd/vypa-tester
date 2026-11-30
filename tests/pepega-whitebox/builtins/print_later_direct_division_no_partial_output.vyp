@@ -1,0 +1,13 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 27
+//
+// White-box (ir_generator special print lowering / atomicity of argument
+// evaluation): the division 1/0 is an argument of print, so it must be
+// evaluated (and abort with runtime error 27) before the call writes any
+// output, even though the first argument is a plain literal and a naive
+// left-to-right printer would have emitted it already. Expected stdout is
+// therefore completely empty. (Known current limitation: "prefix" is
+// written before the division aborts; this test pins the spec behavior.)
+void main(void) {
+  print("prefix", 1 / 0, "never");
+}

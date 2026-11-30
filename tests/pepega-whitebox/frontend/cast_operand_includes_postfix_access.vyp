@@ -1,0 +1,26 @@
+// TEST-INFO compiler-return-code 0
+//
+// Frontend target: grammar.pest Pratt priorities in parser.rs. The cast
+// "(typ)" has priority 9 while the postfix "." access/method call has
+// priority 10, so a cast operand includes the whole completed postfix
+// chain: (A)b.x must parse as (A)(b.x) and (A)b.get() as (A)(b.get()),
+// never as ((A)b).x. Classes A and B are unrelated here, so a misparse
+// that casts the B object b itself to A would fail statically (class A
+// has no member x/get on the cast result). Dot binds tighter than cast,
+// which is exactly what makes y = (A)b.x legal.
+class A : Object { }
+class B : Object {
+  A x;
+  A get(void) {
+    return this.x;
+  }
+}
+void main(void) {
+  B b;
+  A y;
+  b = new B;
+  b.x = new A;
+  y = (A)b.x;
+  y = (A)b.get();
+  print("ok", "\n");
+}

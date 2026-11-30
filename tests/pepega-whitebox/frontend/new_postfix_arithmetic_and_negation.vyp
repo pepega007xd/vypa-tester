@@ -1,0 +1,19 @@
+// TEST-INFO compiler-return-code 0
+//
+// Frontend target: grammar.pest expr shape `prefix* ~ primary ~ postfix*
+// ~ (infix ...)*` with `instantiation = { new_kw ~ ident }` as a PRIMARY.
+// `new id` has the highest priority (11), so the postfix loop completes
+// member access / method call chains on top of the fresh instance BEFORE
+// any binary operator (7: `*`, 6: `+`) or prefix (8: `!`) is applied:
+// new A.v + 1 is (new A).v + 1, new A.get() * 2 is (new A).get() * 2 and
+// !new A negates the whole completed instantiation. Each `new A` runs
+// the (default) constructor, so v is the default 0 and get() yields 7.
+class A : Object {
+  int v;
+  int get(void) {
+    return 7;
+  }
+}
+void main(void) {
+  print(new A.v + 1, " ", new A.get() * 2, " ", !new A, "\n");
+}

@@ -1,0 +1,17 @@
+// TEST-INFO compiler-return-code 13
+// White-box: ast_helpers.rs check_signature_equivalence flags an override
+// whose parameter count differs from the prototype as a type error (13);
+// locks the arity-mismatch branch of the signature comparison, independent
+// of the return-type-only mismatch covered elsewhere.
+class A : Object {
+  int f(int x) {
+    return x;
+  }
+}
+class B : A {
+  int f(int x, int y) {
+    return x;
+  }
+}
+void main(void) {
+}

@@ -1,0 +1,28 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// White-box: ir_generator.rs generate_lval must handle the Field-of-Field
+// case by loading each intermediate object into a fresh tmp#N (GetField)
+// before writing the innermost field, so a chained `o.m.i.v` assignment
+// stores through the correct base word and not a stale one.
+class I : Object {
+  int v;
+}
+class M : Object {
+  I i;
+}
+class O : Object {
+  M m;
+}
+void main(void) {
+  O o;
+  M m;
+  I i;
+  o = new O;
+  m = new M;
+  i = new I;
+  o.m = m;
+  m.i = i;
+  o.m.i.v = 42;
+  print(o.m.i.v);
+  print("\n");
+}

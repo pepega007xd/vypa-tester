@@ -1,0 +1,13 @@
+// TEST-INFO compiler-return-code 12
+//
+// Frontend target: tokens.pest COMMENT block alternative `"/*" ~ (!"*/"
+// ~ ANY)* ~ "*/"` - block comments do NOT nest (the assignment forbids
+// embedding), so the FIRST "*/" closes the comment opened by "/*" and
+// "/* inner" is ordinary commented text. Everything after the closer is
+// real program text: `void main(void){}` parses as a definition and the
+// trailing "*" "/" remain as two SEPARATE valid lexemes (the "/" is
+// followed by EOI, so the `"/" ~ !"*"` lexeme guard passes) - hence not
+// a lexical error 11 but trailing garbage after the definition list,
+// rejected by the parser with syntax error 12 (and never a missing-main
+// 14, because parsing fails first).
+/* outer /* inner */ void main(void){} */

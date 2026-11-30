@@ -1,0 +1,15 @@
+// TEST-INFO required-extensions MINUS
+//
+// Frontend target: grammar.pest `builtin_cast = "(" ~ builtin_typ ~ ")"
+// ~ &expr` in contrast to class_cast has NO `!neg`/`!pos` lookahead, so
+// the priority-8 unary sign is part of the priority-9 cast's operand:
+// (string)-5 is the conversion of the negative integer -5 (the Pratt
+// prefix stack nests cast(neg(5))) and the following infix + then
+// concatenates the CAST RESULT: ((string)(-5)) + "x" is "-5x" and
+// ((string)(+6)) + "y" is "6y". Pulling the + into the cast operand
+// instead would parse (string)(-5 + "x"), an int+string type error, and
+// dropping the sign from the operand would print "5x"/"6y".
+void main(void) {
+  print((string)-5 + "x", "\n");
+  print((string)+6 + "y", "\n");
+}

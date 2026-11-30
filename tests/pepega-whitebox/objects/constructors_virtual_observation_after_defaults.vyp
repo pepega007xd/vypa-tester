@@ -1,0 +1,28 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// White-box target: ir_generator.rs generate_constructor ordering. The
+// most-derived constructor installs the most-derived vtable pointer and the
+// default values of the entire field chain BEFORE any user constructor body
+// runs, so ancestor constructor bodies observe the final vptr (this.inspect()
+// dispatches virtually to C.inspect) and read still-defaulted descendant
+// fields. Each constructor body then sets its own field and re-observes the
+// object through dispatch: 1*100 = 100, then 120, then 123.
+class A : Object {
+  int a;
+  void A(void) { this.a = 1; print(this.inspect(), "\n"); }
+  int inspect(void) { return this.a; }
+}
+class B : A {
+  int b;
+  void B(void) { this.b = 2; print(this.inspect(), "\n"); }
+  int inspect(void) { return this.a * 100 + this.b * 10; }
+}
+class C : B {
+  int c;
+  void C(void) { this.c = 3; print(this.inspect(), "\n"); }
+  int inspect(void) { return this.a * 100 + this.b * 10 + this.c; }
+}
+void main(void) {
+  C c; c = new C;
+  print(c.inspect(), "\n");
+}

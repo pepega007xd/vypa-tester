@@ -1,0 +1,16 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// White-box (codegen calling convention / argument offsets): twelve int
+// parameters exercise the full callee-side argument range [$SP-1]..[$SP-12]
+// and the mirrored caller-side push area sized by
+// return_address_offset = 3 + number_of_vars + 12. The positional weights
+// (a..l scaled by 1..12) make any swapped, skipped or off-by-one argument
+// slot change the result, and calling the same function with mirrored
+// argument order checks that arguments are addressed by position.
+int sum12(int a, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k, int l) {
+  return a + 2*b + 3*c + 4*d + 5*e + 6*f + 7*g + 8*h + 9*i + 10*j + 11*k + 12*l;
+}
+void main(void) {
+  print(sum12(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12), "|", sum12(12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1), "\n");
+}

@@ -1,0 +1,33 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// White-box target: class_analysis.rs compute_class_sizes/compute_field_offsets.
+// Field words must be laid out parent-size first (vtable pointer at word 0,
+// then ancestor fields, then own fields in declaration order) and a
+// multi-name declaration (int a0, a1) must occupy exactly one word per name.
+// CREATE for C must therefore allocate exactly parent-size + own fields = 9
+// words, so every field of the full A -> B -> C chain lands on its own word
+// and survives an external write+read of all eight distinct values.
+class A : Object {
+  int a0, a1;
+  string a2;
+}
+class B : A {
+  Object b0;
+  int b1, b2;
+}
+class C : B {
+  string c0;
+  int c1;
+}
+void main(void) {
+  C c; c = new C;
+  c.a0 = 11;
+  c.a1 = 22;
+  c.a2 = "A";
+  c.b0 = new Object;
+  c.b1 = 33;
+  c.b2 = 44;
+  c.c0 = "C";
+  c.c1 = 55;
+  print(c.a0, " ", c.a1, " ", c.a2, " ", c.b1, " ", c.b2, " ", c.c0, " ", c.c1, " ", c.b0 == c.b0, "\n");
+}

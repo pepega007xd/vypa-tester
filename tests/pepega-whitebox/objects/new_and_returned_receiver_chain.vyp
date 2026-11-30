@@ -1,0 +1,25 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+// White-box target: ir_generator.rs Instantiation plus codegen.rs call result
+// writeback. A nested new inside a method, the returned receiver flowing
+// through two chained call results, and repeated indirect dispatch (self(),
+// read(), getClass()) must all keep the object id intact; every indirect call
+// reloads the label register (R7) from word 0 of its own receiver before the
+// frame switch, so the chain (new Factory).make(7).self().read() still reads
+// the field of the freshly allocated node and getClass() reports Node.
+class Node : Object {
+  int v;
+  Node self(void) { return this; }
+  int read(void) { return this.v; }
+}
+class Factory : Object {
+  Node make(int v) {
+    Node n; n = new Node;
+    n.v = v;
+    return n;
+  }
+}
+void main(void) {
+  print((new Factory).make(7).self().read(), "\n");
+  print((new Node).self().getClass(), "\n");
+}

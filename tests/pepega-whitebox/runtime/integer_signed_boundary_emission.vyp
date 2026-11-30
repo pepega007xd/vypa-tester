@@ -1,0 +1,17 @@
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
+//
+// White-box (codegen immediate emission at i64 boundaries): INT64_MAX is
+// emitted directly as a 64-bit immediate, while INT64_MIN is only ever
+// computed (0 - max - 1) and never written as an out-of-range literal. The
+// two divisions stay away from the INT64_MIN / -1 overflow trap, so WRITEI
+// must reproduce the exact boundary values through the id() call round-trip.
+int id(int x) {
+  return x;
+}
+void main(void) {
+  int hi, lo;
+  hi = id(9223372036854775807);
+  lo = 0 - id(9223372036854775807) - 1;
+  print(hi, "|", lo, "|", hi / (0 - 1), "|", lo / hi, "\n");
+}

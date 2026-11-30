@@ -2,5 +2,5 @@
 
 void main(void) {
     string s;
-    s = "Raw␍CR inside string";
+    s = "RawCR inside string";
 }

@@ -1,4 +1,5 @@
 // TEST-INFO compiler-return-code 12
+// TEST-INFO incompatible-extensions MINUS
 
 void main(void) {
     string s;

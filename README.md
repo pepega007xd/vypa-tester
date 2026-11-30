@@ -24,8 +24,8 @@ python3 tester.py [--compiler PATH] [--extensions EXT1,EXT2,...] [--timeout SECO
 | `--compiler PATH` | Compiler executable, invoked as `COMPILER input.vyp output.vc` | `./vypcomp` |
 | `--extensions A,B` | Extensions implemented by the compiler (case-insensitive), used for skipping tests | *(empty)* |
 | `--timeout SECONDS` | Timeout for the compiler, the interpreter and the startup check | `10` |
-| `--include A,B` | Run only tests matching the given pattern(s); see *Test selection* below | *(empty)* |
-| `--exclude A,B` | Do not run tests matching the given pattern(s); see *Test selection* below | *(empty)* |
+| `--include A,B` | Run only tests matching the given pattern(s); see *Test selection* below; the option can be repeated | *(empty)* |
+| `--exclude A,B` | Do not run tests matching the given pattern(s); see *Test selection* below; the option can be repeated | *(empty)* |
 | `--show-all` | Also print passed and skipped tests (default: only failed tests are printed) | off |
 | `--interpreter JAR` | Interpreter jar, run as `java -jar JAR program.vc` | `vypint-1.0.jar` next to `tester.py` |
 | `--no-color` | Disable colored output (colors are also off without a terminal or when `NO_COLOR` is set) | off |
@@ -36,7 +36,9 @@ tester aborts.
 
 Compiled programs (`.vc`) and captured interpreter stdout (`.stdout`) are
 stored in `build/` (never inside `tests/`); `build/` is wiped at the start of
-every run and kept afterwards for debugging.
+every run and kept afterwards for debugging. Only one tester instance can run
+at a time — a second concurrent invocation aborts with exit 2 instead of
+deleting the first run's files out from under it.
 
 Exit status: `0` — all tests passed · `1` — at least one test failed ·
 `2` — setup error (compiler/jar/`java` not found, interpreter check failed, no
@@ -57,7 +59,8 @@ followed by a unified diff).
 `--include` and `--exclude` both accept a comma-separated list of patterns with
 the same matching rules; a test is run when it matches **any** `--include`
 pattern (or none are given) and **none** of the `--exclude` patterns —
-`--exclude` wins over `--include`.
+`--exclude` wins over `--include`. Both options can be given multiple times;
+their values accumulate.
 
 Each pattern gets an implicit trailing `*` (glob style, `*` also crosses `/`):
 

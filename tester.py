@@ -16,10 +16,16 @@ import shutil
 import subprocess
 import sys
 
+try:
+    import fcntl  # POSIX file locking; locking is skipped where unavailable
+except ImportError:
+    fcntl = None
+
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 TESTS_DIR = "tests"
 BUILD_DIR = "build"
+LOCK_NAME = ".lock"
 DEFAULT_COMPILER = "./vypcomp"
 DEFAULT_JAR = "vypint-1.0.jar"
 DEFAULT_TIMEOUT = 10.0
@@ -276,8 +282,20 @@ def discover_tests(tests_dir):
 # ------------------------------------------------------------------ filtering
 
 
-def split_filters(value):
-    return [item.strip() for item in value.split(",") if item.strip()]
+def split_filters(values):
+    """Split repeated, comma-separated option values into a pattern list.
+
+    ``values`` is None when the option was not used, a string when given once,
+    or a list of strings when the option is repeated on the command line.
+    """
+    if not values:
+        return []
+    if isinstance(values, str):
+        values = [values]
+    return [item.strip()
+            for value in values
+            for item in value.split(",")
+            if item.strip()]
 
 
 def filter_mode(pattern):
@@ -431,8 +449,8 @@ class Context:
                            for ext in args.extensions.split(",") if ext.strip()}
         self.timeout = args.timeout
         self.build_dir = BUILD_DIR
-        self.includes = split_filters(args.include)
-        self.excludes = split_filters(args.exclude)
+        self.includes = split_filters((args.include or []) + (args.filter_alias or []))
+        self.excludes = split_filters(args.exclude or [])
 
 
 def work_path(test, ctx, suffix):
@@ -490,7 +508,10 @@ def run_test(test, ctx):
     if err is not None:
         return FAIL, ["failed to run the interpreter: {}".format(err)]
 
-    with open(work_path(test, ctx, ".stdout"), "wb") as fh:
+    stdout_path = work_path(test, ctx, ".stdout")
+    # rebuild the directory even if something external removed it mid-run
+    os.makedirs(os.path.dirname(stdout_path), exist_ok=True)
+    with open(stdout_path, "wb") as fh:
         fh.write(proc.stdout)
 
     lines = []
@@ -510,6 +531,42 @@ def run_test(test, ctx):
 
 
 # -------------------------------------------------------------------- setup
+
+
+def acquire_build_lock(build_dir):
+    """Take an exclusive lock on ``build/`` so that two concurrent tester runs
+    cannot wipe each other's output directory mid-run.
+
+    The OS releases the lock automatically when the process dies, so a crashed
+    run leaves no stale lock behind. Returns the lock file object (keep it
+    referenced until the process exits) or None when locking is unavailable.
+    """
+    if fcntl is None:
+        return None
+    os.makedirs(build_dir, exist_ok=True)
+    lock = open(os.path.join(build_dir, LOCK_NAME), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        lock.close()
+        die("another tester.py run appears to be using {} — wait for it to "
+            "finish".format(build_dir))
+    return lock  # closing the file (or process exit) releases the lock
+
+
+def reset_build_dir(build_dir):
+    """Wipe the contents of ``build/``, preserving the lock file."""
+    for entry in os.listdir(build_dir):
+        if entry == LOCK_NAME:
+            continue
+        path = os.path.join(build_dir, entry)
+        if os.path.isdir(path) and not os.path.islink(path):
+            shutil.rmtree(path, ignore_errors=True)
+        else:
+            try:
+                os.remove(path)
+            except OSError:
+                pass
 
 
 def check_compiler(path):
@@ -566,19 +623,22 @@ def parse_args(argv):
     parser.add_argument("--show-all", action="store_true",
                         help="also print passed and skipped tests (by default only failed "
                              "tests are printed)")
-    parser.add_argument("--include", default="", metavar="PATH[,PATH...]",
+    parser.add_argument("--include", action="append", default=None,
+                        metavar="PATH[,PATH...]",
                         help="comma-separated list of patterns selecting which tests to run; "
                              "each may name a directory or a single test and gets an implicit "
                              "trailing '*', so '--include tests/semantic/function' also matches "
                              "'tests/semantic/function_args.vyp'. A slash-less pattern that "
                              "refers to no existing directory/test matches every suite and test "
-                             "whose name contains it (default: run all tests)")
-    parser.add_argument("--exclude", default="", metavar="PATH[,PATH...]",
+                             "whose name contains it (the option can be repeated; default: run "
+                             "all tests)")
+    parser.add_argument("--exclude", action="append", default=None,
+                        metavar="PATH[,PATH...]",
                         help="comma-separated list of patterns; matching tests are excluded "
-                             "from the run, using the same matching rules as --include "
-                             "(default: exclude nothing)")
+                             "from the run, using the same matching rules as --include (the "
+                             "option can be repeated; default: exclude nothing)")
     # undocumented backwards-compatible alias for --include
-    parser.add_argument("--filter", dest="include", default="",
+    parser.add_argument("--filter", dest="filter_alias", action="append", default=None,
                         metavar="PATH[,PATH...]", help=argparse.SUPPRESS)
     parser.add_argument("--no-color", action="store_true",
                         help="disable colored output")
@@ -596,6 +656,8 @@ def main(argv=None):
     sys.stdout.reconfigure(line_buffering=True)
     ctx = Context(args)
 
+    # refuse to run when another tester instance is already using build/
+    lock = acquire_build_lock(ctx.build_dir)  # held until the process exits
     check_compiler(ctx.compiler)
     print_config(ctx)
     check_interpreter(ctx, ctx.timeout)
@@ -631,8 +693,7 @@ def main(argv=None):
             except OSError as exc:
                 die("cannot read {}: {}".format(test.path, exc))
 
-    shutil.rmtree(ctx.build_dir, ignore_errors=True)
-    os.makedirs(ctx.build_dir, exist_ok=True)
+    reset_build_dir(ctx.build_dir)
 
     print()
     results = {}

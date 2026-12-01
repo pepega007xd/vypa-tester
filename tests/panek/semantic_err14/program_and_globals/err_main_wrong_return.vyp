@@ -1,4 +1,4 @@
-// TEST-INFO compiler-return-code 14
+// TEST-INFO compiler-return-code 13
 
 int main(void) {
     return 0;

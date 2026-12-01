@@ -1,7 +1,7 @@
-// TEST-INFO compiler-return-code 14
+// TEST-INFO compiler-return-code 13
 
 class BadString : Object {
-    // Object.toString returns string; overriding with int is Error 14
+    // Object.toString returns string; overriding with int is Error 13
     int toString(void) {
         return 42;
     }

@@ -1,4 +1,5 @@
-// TEST-INFO compiler-return-code 14
+// TEST-INFO compiler-return-code 0
+// TEST-INFO interpreter-return-code 0
 
 class Widget : Object {}
 
